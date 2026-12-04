@@ -11,12 +11,15 @@ const team: {
   name: string;
   role: string;
   image: string;
+  alt: string;
   contacts: ContactAction[];
 }[] = [
   {
     name: "Catherine Li",
     role: "Customer Service Executive / Admin",
-    image: "/team/team%201.png",
+    image: "/home/catherine-li-customer-service-executive.webp",
+    alt:
+      "Catherine Li, customer service executive At Accurate pest control services LLC in Dubai",
     contacts: [
       {
         type: "whatsapp",
@@ -35,7 +38,9 @@ const team: {
   {
     name: "Sathya Murugan",
     role: "Assistant Operations Manager",
-    image: "/team/team%202.png",
+    image: "/home/sathya-murugan-assistant-operations-manager.webp",
+    alt:
+      "Sathya Murugan , Assistant Operations Manager At Accurate pest control services LLC in Dubai",
     contacts: [
       {
         type: "email",
@@ -48,7 +53,9 @@ const team: {
   {
     name: "Malik Numan",
     role: "Operations Manager",
-    image: "/team/team%203.png",
+    image: "/home/malik-numan-operations-manager.webp",
+    alt:
+      "Malik Numan, Operations Manager at Accurate pest control services LLC in Dubai",
     contacts: [
       {
         type: "email",
@@ -110,7 +117,7 @@ export default function OurTeam({
           >
             <Image
               src={member.image}
-              alt={member.name}
+              alt={member.alt}
               fill
               unoptimized
               sizes="(max-width: 768px) 100vw, 420px"

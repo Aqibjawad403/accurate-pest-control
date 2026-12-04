@@ -3,24 +3,24 @@ import styles from "./Certifications.module.css";
 
 const certificates = [
   {
-    src: "/home/client%201.png",
-    alt: "NPMA — National Pest Management Association",
+    src: "/home/npma-national-pest-management-association-member-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from NPMA National Pest Management Association",
   },
   {
-    src: "/home/client%202.png",
-    alt: "DineSecure",
+    src: "/home/foodwatch-pest-control-company-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from FoodWatch",
   },
   {
-    src: "/home/client%203.png",
-    alt: "BPCA — British Pest Control Association Observer",
+    src: "/home/bpca-british-pest-control-association-observer-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from BPCA British Pest Control Association",
   },
   {
-    src: "/home/client%204.png",
-    alt: "ISO 9001:2015 Certified Company",
+    src: "/home/iaf-multilateral-recognition-arrangement-pest-control-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from IAF Multilateral Recognition Arrangement",
   },
   {
-    src: "/home/client%205.png",
-    alt: "HACCP Certified",
+    src: "/home/haccp-certified-pest-control-company-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from HACCP Certification",
   },
 ];
 

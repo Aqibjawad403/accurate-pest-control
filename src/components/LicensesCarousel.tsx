@@ -229,7 +229,7 @@ export default function LicensesCarousel({ documents }: LicensesCarouselProps) {
               <span className="image-zoom relative block h-[257px] w-full overflow-hidden rounded-[15px] bg-[#32A849] max-sm:h-[200px]">
                 <Image
                   src={document.imageUrl}
-                  alt={`${document.title} preview`}
+                  alt={document.alt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 417px"
                   className="object-contain"

@@ -147,114 +147,109 @@ export default function DocumentsPage() {
           </p>
         </div>
 
-        {documents.length > 0 ? (
+        {documents.length > 0 && (
           <>
             <div className={styles.documentGrid}>
-              {documents.map((document) => (
-                <article className={styles.documentCard} key={document.image}>
-                  {document.pdfUrl ? (
-                    <a
-                      className={styles.documentLink}
-                      href={document.pdfUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${document.title} PDF`}
-                    >
-                      <span className={`${styles.preview} image-zoom`}>
-                        <Image
-                          src={document.imageUrl}
-                          alt={`${document.title} preview`}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 417px"
-                          className={styles.image}
-                        />
-                      </span>
-                    </a>
-                  ) : (
-                    <>
-                      <span className={`${styles.preview} image-zoom`}>
-                        <Image
-                          src={document.imageUrl}
-                          alt={`${document.title} preview`}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 417px"
-                          className={styles.image}
-                        />
-                      </span>
-                      <span className={styles.missingPdf}>
-                        Matching PDF not found
-                      </span>
-                    </>
-                  )}
-                </article>
-              ))}
+              {documents.map((document) => {
+                const preview = (
+                  <span className={`${styles.preview} image-zoom`}>
+                    <Image
+                      src={document.imageUrl}
+                      alt={document.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 417px"
+                      className={styles.image}
+                    />
+                  </span>
+                );
+
+                return (
+                  <article className={styles.documentCard} key={document.image}>
+                    {document.pdfUrl ? (
+                      <a
+                        className={styles.documentLink}
+                        href={document.pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${document.title} PDF`}
+                      >
+                        {preview}
+                      </a>
+                    ) : (
+                      <>
+                        {preview}
+                        <p className={styles.fileName}>{document.image}</p>
+                      </>
+                    )}
+                  </article>
+                );
+              })}
             </div>
             <div className={styles.divider} aria-hidden="true" />
-            <div className={styles.chemicalGrid}>
-              {chemicalDocuments.map((document) => (
-                <article
-                  className={styles.chemicalCard}
-                  key={`${document.name}-${document.validity}`}
-                >
-                  <div className={styles.chemicalInfo}>
-                    <h3 className={styles.chemicalName}>{document.name}</h3>
-                    <p className={styles.validityLabel}>Valid Till</p>
-                    <p className={styles.validityDate}>{document.validity}</p>
-                  </div>
-                  <div className={styles.downloadActions}>
-                    {(["MSDS", "COR"] as const).map((type, index) => {
-                      const pdf = chemicalPdfs[type].get(
-                        normalizeChemicalKey(document.name),
-                      );
-                      const content = (
-                        <>
-                          <span>{type}</span>
-                          <Image
-                            src="/download.svg"
-                            alt=""
-                            width={15}
-                            height={15}
-                            className={styles.downloadIcon}
-                          />
-                          {index === 0 && (
-                            <span
-                              className={styles.actionDivider}
-                              aria-hidden="true"
-                            />
-                          )}
-                        </>
-                      );
-
-                      return pdf ? (
-                        <a
-                          className={styles.downloadButton}
-                          href={`/documents/${type.toLowerCase()}/${encodeURIComponent(pdf)}`}
-                          key={type}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Open ${type} PDF for ${document.name}`}
-                        >
-                          {content}
-                        </a>
-                      ) : (
-                        <span
-                          className={`${styles.downloadButton} ${styles.downloadButtonDisabled}`}
-                          key={type}
-                          aria-disabled="true"
-                          title={`${type} PDF not available yet`}
-                        >
-                          {content}
-                        </span>
-                      );
-                    })}
-                  </div>
-                </article>
-              ))}
-            </div>
           </>
-        ) : (
-          <p className={styles.emptyState}>No documents are available yet.</p>
         )}
+
+        <div className={styles.chemicalGrid}>
+          {chemicalDocuments.map((document) => (
+            <article
+              className={styles.chemicalCard}
+              key={`${document.name}-${document.validity}`}
+            >
+              <div className={styles.chemicalInfo}>
+                <h3 className={styles.chemicalName}>{document.name}</h3>
+                <p className={styles.validityLabel}>Valid Till</p>
+                <p className={styles.validityDate}>{document.validity}</p>
+              </div>
+              <div className={styles.downloadActions}>
+                {(["MSDS", "COR"] as const).map((type, index) => {
+                  const pdf = chemicalPdfs[type].get(
+                    normalizeChemicalKey(document.name),
+                  );
+                  const content = (
+                    <>
+                      <span>{type}</span>
+                      <Image
+                        src="/download.svg"
+                        alt=""
+                        width={15}
+                        height={15}
+                        className={styles.downloadIcon}
+                      />
+                      {index === 0 && (
+                        <span
+                          className={styles.actionDivider}
+                          aria-hidden="true"
+                        />
+                      )}
+                    </>
+                  );
+
+                  return pdf ? (
+                    <a
+                      className={styles.downloadButton}
+                      href={`/documents/${type.toLowerCase()}/${encodeURIComponent(pdf)}`}
+                      key={type}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${type} PDF for ${document.name}`}
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <span
+                      className={`${styles.downloadButton} ${styles.downloadButtonDisabled}`}
+                      key={type}
+                      aria-disabled="true"
+                      title={`${type} PDF not available yet`}
+                    >
+                      {content}
+                    </span>
+                  );
+                })}
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
     </HomeAnimations>
   );

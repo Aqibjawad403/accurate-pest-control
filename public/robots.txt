@@ -1,36 +1,38 @@
-# Auto-generated — official pages are listed in sitemap.xml only
-# Submit https://accuratepestcontrol.ae/sitemap.xml in Google Search Console
+# robots.txt for https://accuratepestcontrol.ae
+# Rules below block only old CMS, spam and foreign-shop paths that are not part of this site.
+# No CSS, JavaScript, image or real page path is blocked.
+
 User-agent: *
 Disallow: /admin
 Disallow: /cgi-bin/
-# Block spam / old CMS / foreign-shop paths (not part of this site)
 Disallow: /wp-admin
 Disallow: /wp-content
 Disallow: /wp-includes
 Disallow: /wordpress
 Disallow: /*.php$
-Disallow: /hiroshi.php
-Disallow: /godsend.php
+Disallow: /search
+
+# Old spam and foreign-shop paths (trailing slashes avoid matching future real pages)
 Disallow: /shopdetail/
 Disallow: /category/
 Disallow: /shop/
-Disallow: /search
 Disallow: /product/
+Disallow: /product_archives/
 Disallow: /contents/
 Disallow: /feature/
 Disallow: /man/
 Disallow: /toreka/
 Disallow: /hobby/
 Disallow: /pcmypage
-Disallow: /venomous-pests
-Disallow: /*casino*
-Disallow: /*kazino*
-Disallow: /*kumar*
-Disallow: /*loyalty-program*
-Disallow: /affiliate
-Disallow: /recruit
-Disallow: /hg
-Disallow: /pw
+Disallow: /affiliate/
+Disallow: /recruit/
+Disallow: /hg/
+Disallow: /pw/
+Disallow: /jukyuban/
+Disallow: /toyu/
+Disallow: /cargo/
+Disallow: /reserve/
+Disallow: /information/
 Disallow: /kaden.html
 Disallow: /avsoft.html
 Disallow: /game.html
@@ -38,17 +40,15 @@ Disallow: /books.html
 Disallow: /boyslove.html
 Disallow: /cd.html
 Disallow: /pcsp.html
-Disallow: /product_archives
-Disallow: /jukyuban
-Disallow: /toreka
-Disallow: /toyu
-Disallow: /cargo
-Disallow: /reserve
-Disallow: /information
-Disallow: /contents
-Disallow: /feature
-Disallow: /man
-Disallow: /shopdetail
+Disallow: /hiroshi.php
+Disallow: /godsend.php
+Disallow: /*casino*
+Disallow: /*kazino*
+Disallow: /*kumar*
+Disallow: /*loyalty-program*
+
+# Retired pages
+Disallow: /venomous-pests
 Disallow: /top-5-signs-you-have-a-termite
 Disallow: /home/blogs/article7
 Disallow: /deep-tick

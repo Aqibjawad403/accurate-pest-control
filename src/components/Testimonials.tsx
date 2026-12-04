@@ -21,29 +21,27 @@ const testimonials = [
     role: "House Wife",
     quote:
       "Sprays and traps weren't enough to stop the ongoing cockroach problem in our kitchen. For cockroach pest control, we got in touch with Accurate Pest Control. They performed an extensive examination and addressed unnoticed hidden areas. The kitchen has been spotless ever since, with no insects and complete peace of mind.",
-    image:
-      "/pests/ants/Professional_Exterminator_Performing_Home_Kitchen_Pest_Control-B5-y8AKB.webp",
-    imageAlt:
-      "Pest control technician treating a kitchen for cockroaches",
+    image: "/home/pest-control-technician-dubai.webp",
+    alt:
+      "Pest control technician in white suit with green sprayer and a happy customer at a Dubai home",
   },
   {
     name: "Hassan R., Ajman",
     role: "Facilities Manager",
     quote:
       "There was hidden pest activity, especially in the storage areas and empty rooms. For expert fumigation services, we contacted Accurate Pest Control, and they came out right away. Using safe, odourless solutions that had been approved by the authorities, their team expertly cleaned the entire villa. Now that the pests are gone, our house feels safe, pleasant, and new again.",
-    image:
-      "/pests/fumigation/Professional_House_Fumigation_Service_in_Dubai-CfMbryIB.webp",
-    imageAlt:
-      "Technician performing house fumigation with protective gear",
+    image: "/home/pest-control-technician-dubai.webp",
+    alt:
+      "Pest control technician in white suit with green sprayer and a happy customer at a Dubai home",
   },
   {
     name: "Leila M., Sharjah",
     role: "Property Manager",
     quote:
       "On our rooftop, we had an extreme pigeon problem. Safe, helpful, and timely bird control in Dubai by Accurate Pest Control. The appropriate barrier was built by the team. Since then, there have been no more birds. Excellent service!",
-    image: "/sectors/commercial-service.webp",
-    imageAlt:
-      "Protected technician carrying out outdoor pest control treatment",
+    image: "/home/pest-control-technician-dubai.webp",
+    alt:
+      "Pest control technician in white suit with green sprayer and a happy customer at a Dubai home",
   },
 ] as const;
 
@@ -69,7 +67,7 @@ export default function Testimonials() {
           <Image
             key={item.image}
             src={item.image}
-            alt={item.imageAlt}
+            alt={item.alt}
             fill
             sizes="(max-width: 1024px) 100vw, 640px"
             className="object-cover"

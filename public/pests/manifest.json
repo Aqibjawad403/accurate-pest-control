@@ -1,38 +1,4 @@
 {
-  "ants": [
-    {
-      "source": "/assets/Professional_Exterminator_Performing_Home_Kitchen_Pest_Control-B5-y8AKB.webp",
-      "local": "/pests/ants/Professional_Exterminator_Performing_Home_Kitchen_Pest_Control-B5-y8AKB.webp"
-    },
-    {
-      "source": "/assets/Red_Ants_Crawling_on_Spilled_Sugar_from_Glass_Container-CIrc5Rkk.webp",
-      "local": "/pests/ants/Red_Ants_Crawling_on_Spilled_Sugar_from_Glass_Container-CIrc5Rkk.webp"
-    },
-    {
-      "source": "/assets/Argentine_Ants_Gathering_on_a_Surface_Near_Food_Remains-1C07zQUI.webp",
-      "local": "/pests/ants/Argentine_Ants_Gathering_on_a_Surface_Near_Food_Remains-1C07zQUI.webp"
-    },
-    {
-      "source": "/assets/Pavement_Ant_Close-Up_Crawling_on_Rocky_Outdoor_Surface-xbOSSqrz.webp",
-      "local": "/pests/ants/Pavement_Ant_Close-Up_Crawling_on_Rocky_Outdoor_Surface-xbOSSqrz.webp"
-    },
-    {
-      "source": "/assets/Pharaoh_Ants_Moving_in_Group_Formation_on_Indoor_Surface-BF7hHqrC.webp",
-      "local": "/pests/ants/Pharaoh_Ants_Moving_in_Group_Formation_on_Indoor_Surface-BF7hHqrC.webp"
-    },
-    {
-      "source": "/assets/Carpenter_Ant_Close-Up_on_Indoor_Surface_Floor-CAOi_tXH.webp",
-      "local": "/pests/ants/Carpenter_Ant_Close-Up_on_Indoor_Surface_Floor-CAOi_tXH.webp"
-    },
-    {
-      "source": "/Pests/Ant/Red_Ants_Infestation_on_Wood_Surface–Pest_Control_Inspection.webp",
-      "local": "/pests/ants/Red_Ants_Infestation_on_Wood_Surface–Pest_Control_Inspection.webp"
-    },
-    {
-      "source": "/heroes/routes/ant.webp",
-      "local": "/pests/ants/ant.webp"
-    }
-  ],
   "cockroaches": [
     {
       "source": "/assets/Professional_Cockroach_Exterminator_Treating_Infested_Area-DuRsDWTd.webp",
@@ -69,70 +35,6 @@
     {
       "source": "/heroes/routes/cockroach.webp",
       "local": "/pests/cockroaches/cockroach.webp"
-    }
-  ],
-  "bedbugs": [
-    {
-      "source": "/assets/Professional_Bed_Bug_Exterminator_Treating_Mattress-B_BoGLd6.webp",
-      "local": "/pests/bedbugs/Professional_Bed_Bug_Exterminator_Treating_Mattress-B_BoGLd6.webp"
-    },
-    {
-      "source": "/assets/Bed_Bugs_Bite_Marks_on_Child%E2%80%99s_Back_Skin-Chlxm4zr.webp",
-      "local": "/pests/bedbugs/Bed_Bugs_Bite_Marks_on_Child’s_Back_Skin-Chlxm4zr.webp"
-    },
-    {
-      "source": "/assets/Close-Up_of_Cimex_lectularius_Bed_Bug_on_Fabric-B-2htMy2.webp",
-      "local": "/pests/bedbugs/Close-Up_of_Cimex_lectularius_Bed_Bug_on_Fabric-B-2htMy2.webp"
-    },
-    {
-      "source": "/assets/Close-Up_View_of_Cimex_hemipterus_on_Fabric_Surface-BnuKtd88.webp",
-      "local": "/pests/bedbugs/Close-Up_View_of_Cimex_hemipterus_on_Fabric_Surface-BnuKtd88.webp"
-    },
-    {
-      "source": "/assets/Close-Up_of_Bat_Bug_Cimex_adjunctus_on_Wood_Surface-D4vq902l.webp",
-      "local": "/pests/bedbugs/Close-Up_of_Bat_Bug_Cimex_adjunctus_on_Wood_Surface-D4vq902l.webp"
-    },
-    {
-      "source": "/Pests/RedBug/bedbug_Crawling_on_Mattress_Seams_Close-Up_Image.webp",
-      "local": "/pests/bedbugs/bedbug_Crawling_on_Mattress_Seams_Close-Up_Image.webp"
-    },
-    {
-      "source": "/heroes/routes/bedbug.webp",
-      "local": "/pests/bedbugs/bedbug.webp"
-    }
-  ],
-  "rodents": [
-    {
-      "source": "/assets/Big_Rat_Caught_Inside_Humane_Metal_Cage_Trap-BsG_8ZGZ.webp",
-      "local": "/pests/rodents/Big_Rat_Caught_Inside_Humane_Metal_Cage_Trap-BsG_8ZGZ.webp"
-    },
-    {
-      "source": "/assets/Rodent_Chewing_on_Damaged_Household_Cable_Wire-k__v_w7c.webp",
-      "local": "/pests/rodents/Rodent_Chewing_on_Damaged_Household_Cable_Wire-k__v_w7c.webp"
-    },
-    {
-      "source": "/assets/Small_House_Mouse_on_Outdoor_Ground-B6KRN0JU.webp",
-      "local": "/pests/rodents/Small_House_Mouse_on_Outdoor_Ground-B6KRN0JU.webp"
-    },
-    {
-      "source": "/assets/Roof_Rat_on_a_Building_Surface-DTjRpoCK.webp",
-      "local": "/pests/rodents/Roof_Rat_on_a_Building_Surface-DTjRpoCK.webp"
-    },
-    {
-      "source": "/assets/Bandicoot_Rat_on_Ground-D6xNxCsr.webp",
-      "local": "/pests/rodents/Bandicoot_Rat_on_Ground-D6xNxCsr.webp"
-    },
-    {
-      "source": "/assets/Norway_Rat_Sitting_Indoors-gE1YlM1e.webp",
-      "local": "/pests/rodents/Norway_Rat_Sitting_Indoors-gE1YlM1e.webp"
-    },
-    {
-      "source": "/Pests/Rodent/Rodents_Eating_Food_Scraps_on_Indoor_Floor_Surface.webp",
-      "local": "/pests/rodents/Rodents_Eating_Food_Scraps_on_Indoor_Floor_Surface.webp"
-    },
-    {
-      "source": "/heroes/routes/rodents.webp",
-      "local": "/pests/rodents/rodents.webp"
     }
   ],
   "flies": [

@@ -189,7 +189,7 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
                 <Image
                   className={styles.featuredImage}
                   src={post.featuredImage || post.image}
-                  alt={post.imageAlt || post.title}
+                  alt={post.alt || post.title}
                   width={865}
                   height={300}
                   priority

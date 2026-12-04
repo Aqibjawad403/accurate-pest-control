@@ -20,7 +20,26 @@ export const metadata: Metadata = {
   description:
     "Dubai Municipality approved pest control services across the UAE.",
   icons: {
-    icon: "/Accurate_Pest_Control_Services_LLC_Official_Favicon.png",
+    icon: [
+      {
+        url: "/Accurate_Pest_Control_Services_LLC_Official_Favicon.png",
+        type: "image/png",
+        sizes: "400x400",
+      },
+      { url: "/favicon-48.png", type: "image/png", sizes: "48x48" },
+      { url: "/favicon-96.png", type: "image/png", sizes: "96x96" },
+      { url: "/favicon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/favicon.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/Accurate_Pest_Control_Services_LLC_Official_Favicon.png",
+    apple: [
+      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+      {
+        url: "/Accurate_Pest_Control_Services_LLC_Official_Favicon.png",
+        sizes: "400x400",
+        type: "image/png",
+      },
+    ],
   },
 };
 

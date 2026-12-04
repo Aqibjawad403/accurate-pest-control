@@ -1,56 +1,35 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
 import BannerMedia, { bannerImages } from "@/components/BannerMedia";
+import { usePestShell } from "@/components/PestShellProvider";
 import {
   formatPestTypeName,
   getPestDisplayName,
   getPestHref,
   getPestShortName,
   pestTreatments,
-  resolvePestSlug,
-  resolveServiceSlug,
   serviceOptions,
 } from "@/data/pest-services";
 
-function parseIndex(raw: string | null, max: number): number | null {
-  if (raw == null || raw === "") return null;
-  const index = Number.parseInt(raw, 10);
-  if (!Number.isFinite(index) || index < 0 || index >= max) return null;
-  return index;
-}
-
 export default function ServicesHero() {
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const pathSlug =
-    pathname && pathname !== "/services"
-      ? pathname.replace(/^\/+/, "")
-      : null;
-  const pestSlugMatch = pathSlug ? resolvePestSlug(pathSlug) : null;
-  const serviceSlugMatch =
-    !pestSlugMatch && pathSlug ? resolveServiceSlug(pathSlug) : null;
+  const { selection, openPest } = usePestShell();
+  const copyRef = useRef<HTMLDivElement>(null);
+  const mediaRef = useRef<HTMLDivElement>(null);
+  const firstTitle = useRef(true);
 
-  const pestParam = searchParams.get("pest");
-  const typeParam = searchParams.get("type");
-  const serviceParam = searchParams.get("service");
   const pestIndex =
-    pestSlugMatch?.pestIndex ?? parseIndex(pestParam, pestTreatments.length);
-  const pest = pestIndex != null ? pestTreatments[pestIndex] : null;
-  const types = pest?.types ?? [];
-  const typeIndex =
-    pestSlugMatch != null
-      ? pestSlugMatch.typeIndex
-      : parseIndex(typeParam, types.length);
-  const activeType = pest && typeIndex != null ? types[typeIndex] : null;
+    selection.mode === "service" ? null : selection.pestIndex;
   const serviceIndex =
-    serviceSlugMatch?.serviceIndex ??
-    parseIndex(serviceParam, serviceOptions.length);
-  const service =
-    pest == null && serviceIndex != null
-      ? serviceOptions[serviceIndex]
-      : null;
+    selection.mode === "service" ? selection.serviceIndex : null;
+  const typeIndex = selection.mode === "type" ? selection.typeIndex : null;
+
+  const pest = pestIndex != null ? pestTreatments[pestIndex] : null;
+  const service = serviceIndex != null ? serviceOptions[serviceIndex] : null;
+  const types = pest?.types ?? [];
+  const activeType = pest && typeIndex != null ? types[typeIndex] : null;
 
   const typeTitle = activeType ? formatPestTypeName(activeType.name) : null;
   const pestTitle = pest ? getPestDisplayName(pest.title) : null;
@@ -61,11 +40,48 @@ export default function ServicesHero() {
     pest?.image ||
     service?.image ||
     bannerImages.services;
+  const bannerAlt =
+    (activeType?.image ? activeType.alt || typeTitle : null) ||
+    (pest?.image && !activeType?.image ? pest.alt : null) ||
+    (service?.image && !pest?.image ? service.alt : null) ||
+    bannerTitle;
 
   const pestShort = pest ? getPestShortName(pest.title) : null;
   const pestCrumb = pestShort
     ? `${pestShort.endsWith("s") ? pestShort : `${pestShort}s`} (Treatment)`
     : null;
+
+  useEffect(() => {
+    if (firstTitle.current) {
+      firstTitle.current = false;
+      return;
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const copy = copyRef.current;
+    const media = mediaRef.current;
+    if (!copy) return;
+
+    const tween = gsap.timeline({ defaults: { ease: "power2.out" } });
+    tween.fromTo(
+      copy,
+      { y: 18, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.45, clearProps: "transform" },
+    );
+    if (media) {
+      tween.fromTo(
+        media,
+        { opacity: 0.35, scale: 1.03 },
+        { opacity: 1, scale: 1, duration: 0.55, clearProps: "transform" },
+        0,
+      );
+    }
+
+    return () => {
+      tween.kill();
+    };
+  }, [bannerTitle, bannerImage]);
 
   return (
     <section
@@ -76,19 +92,27 @@ export default function ServicesHero() {
         className="relative h-[420px] w-full overflow-visible rounded-[28px] bg-[#005F13] max-sm:h-auto max-sm:pb-8 sm:rounded-[40px]"
         data-gsap-hero="shell"
       >
-        <BannerMedia
-          src={bannerImage}
-          alt={bannerTitle}
-          priority
-          overlayOpacity={70}
-        />
+        <div
+          ref={mediaRef}
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit]"
+        >
+          <BannerMedia
+            key={bannerImage}
+            src={bannerImage}
+            alt={bannerAlt}
+            priority
+            overlayOpacity={70}
+          />
+        </div>
         <div className="hidden h-[120px] max-sm:block" aria-hidden="true" />
 
         <div
+          ref={copyRef}
           className="absolute top-[270px] right-16 left-16 z-10 text-white max-sm:relative max-sm:top-auto max-sm:right-auto max-sm:left-auto max-sm:px-6"
           data-gsap-hero="copy"
         >
           <h1
+            key={bannerTitle}
             className="text-[55px] leading-none font-bold max-sm:text-[32px] max-sm:leading-[1.1]"
             data-gsap-split
           >
@@ -108,12 +132,16 @@ export default function ServicesHero() {
                   Pests
                 </Link>
                 <span aria-hidden="true"> &gt; </span>
-                <Link
+                <a
                   href={getPestHref(pestIndex)}
                   className="transition-opacity hover:opacity-80"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    openPest(pestIndex);
+                  }}
                 >
                   {pestCrumb}
-                </Link>
+                </a>
                 <span aria-hidden="true"> &gt; </span>
                 <span aria-current="page">{typeTitle}</span>
               </>

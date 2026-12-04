@@ -2,28 +2,30 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDot } from "@/components/ArrowButton";
 import DirectorySidebarList from "@/components/DirectorySidebarList";
+import { usePestShell } from "@/components/PestShellProvider";
 import ServicesFaq from "@/components/ServicesFaq";
 import {
   formatPestTypeName,
   getPestDisplayName,
   getPestHref,
+  getPestListingTreatments,
   getPestShortName,
   getPestTypeHeadline,
   getPestTypeParagraphs,
-  getServiceHref,
+  getServiceListingOptions,
   pestTreatments,
-  resolvePestSlug,
-  resolveServiceSlug,
   serviceOptions,
   type PestType,
   type ServiceAboutSection,
   type ServiceDetail,
 } from "@/data/pest-services";
+
+gsap.registerPlugin(ScrollTrigger);
 
 function AboutArrowList({ items }: { items: string[] }) {
   return (
@@ -83,16 +85,61 @@ function AboutSectionBlock({ section }: { section: ServiceAboutSection }) {
   );
 }
 
-function parseIndex(raw: string | null, max: number): number | null {
-  if (raw == null || raw === "") return null;
-  const index = Number.parseInt(raw, 10);
-  if (!Number.isFinite(index) || index < 0 || index >= max) return null;
-  return index;
-}
+function TypeCardLink({
+  pestIndex,
+  typeIndex,
+  typeName,
+  typeImage,
+  typeAlt,
+}: {
+  pestIndex: number;
+  typeIndex: number;
+  typeName: string;
+  typeImage?: string;
+  typeAlt?: string;
+}) {
+  const { openType } = usePestShell();
+  const href = getPestHref(pestIndex, typeIndex);
+  const label = formatPestTypeName(typeName);
 
-type ActiveSelection =
-  | { group: "pest"; index: number }
-  | { group: "service"; index: number };
+  return (
+    <a
+      href={href}
+      onClick={(event) => {
+        event.preventDefault();
+        openType(pestIndex, typeIndex);
+      }}
+      className="image-zoom group relative aspect-[16/10] overflow-hidden rounded-[20px] bg-[#E0E0E0]"
+      aria-label={`View ${label} details`}
+    >
+      {typeImage ? (
+        <Image
+          src={typeImage}
+          alt={typeAlt || label}
+          fill
+          sizes="(max-width: 640px) 100vw, 380px"
+          className="object-cover"
+        />
+      ) : null}
+      <div
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/70 via-black/20 to-transparent"
+        aria-hidden
+      />
+      <span className="absolute bottom-5 left-5 z-[1] pr-16 text-[20px] leading-none font-bold tracking-wide text-white uppercase max-sm:bottom-4 max-sm:left-4 max-sm:text-[16px]">
+        {typeName}
+      </span>
+      <span className="absolute right-4 bottom-4 z-[1] inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#32A849] transition-transform duration-300 group-hover:scale-105">
+        <Image
+          src="/arrow-white.svg"
+          alt=""
+          width={12}
+          height={11}
+          aria-hidden
+        />
+      </span>
+    </a>
+  );
+}
 
 function useDetailReveal(title: string) {
   const detailRef = useRef<HTMLElement>(null);
@@ -112,11 +159,24 @@ function useDetailReveal(title: string) {
       return;
     }
 
-    gsap.fromTo(
+    const tween = gsap.fromTo(
       el,
-      { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+      { opacity: 0, y: 28 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.5,
+        ease: "power3.out",
+        clearProps: "transform",
+        onComplete: () => {
+          ScrollTrigger.refresh();
+        },
+      },
     );
+
+    return () => {
+      tween.kill();
+    };
   }, [title]);
 
   return detailRef;
@@ -203,6 +263,22 @@ function PestDetailContent({
 
   return (
     <article ref={detailRef} className="w-full max-w-[760px]">
+      {item.image ? (
+        <div
+          className="relative mb-8 aspect-[16/9] w-full overflow-hidden rounded-[20px] bg-[#E0E0E0] max-sm:aspect-[4/3]"
+          data-gsap-reveal
+        >
+          <Image
+            src={item.image}
+            alt={item.alt || getPestDisplayName(item.title)}
+            fill
+            sizes="(max-width: 768px) 100vw, 760px"
+            className="object-cover"
+            priority
+          />
+        </div>
+      ) : null}
+
       <h2 className="text-[40px] leading-[1.15] font-bold text-[#111111] max-sm:text-[28px]">
         {headline}
       </h2>
@@ -278,36 +354,14 @@ function PestDetailContent({
 
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
             {types.map((type, typeIndex) => (
-              <Link
+              <TypeCardLink
                 key={type.name}
-                href={getPestHref(pestIndex, typeIndex)}
-                className="image-zoom group relative aspect-[16/10] overflow-hidden rounded-[20px] bg-[#E0E0E0]"
-                aria-label={`View ${formatPestTypeName(type.name)} details`}
-              >
-                {type.image ? (
-                  <span
-                    aria-hidden
-                    className="image-zoom__media absolute inset-0 bg-cover bg-center"
-                    style={{ backgroundImage: `url("${type.image}")` }}
-                  />
-                ) : null}
-                <div
-                  className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/70 via-black/20 to-transparent"
-                  aria-hidden
-                />
-                <span className="absolute bottom-5 left-5 z-[1] pr-16 text-[20px] leading-none font-bold tracking-wide text-white uppercase max-sm:bottom-4 max-sm:left-4 max-sm:text-[16px]">
-                  {type.name}
-                </span>
-                <span className="absolute right-4 bottom-4 z-[1] inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#32A849] transition-transform duration-300 group-hover:scale-105">
-                  <Image
-                    src="/arrow-white.svg"
-                    alt=""
-                    width={12}
-                    height={11}
-                    aria-hidden
-                  />
-                </span>
-              </Link>
+                pestIndex={pestIndex}
+                typeIndex={typeIndex}
+                typeName={type.name}
+                typeImage={type.image}
+                typeAlt={type.alt}
+              />
             ))}
           </div>
         </div>
@@ -334,17 +388,20 @@ function AlternateServiceDetailContent({ item }: { item: ServiceDetail }) {
       ? item.aboutParagraphs
       : item.paragraphs;
   const aboutSections = item.aboutSections ?? [];
+  const contentImage = item.detailImage || item.image;
+  const contentImageAlt =
+    item.detailAlt || item.alt || item.title;
 
   return (
     <article ref={detailRef} className="w-full max-w-[929px]">
-      {item.image ? (
+      {contentImage ? (
         <div
           className="relative aspect-[865/400] w-full overflow-hidden rounded-[25px] bg-[#E0E0E0]"
           data-gsap-reveal
         >
           <Image
-            src={item.image}
-            alt={item.title}
+            src={contentImage}
+            alt={contentImageAlt}
             fill
             priority
             sizes="(max-width: 768px) 100vw, 929px"
@@ -410,13 +467,32 @@ function AlternateServiceDetailContent({ item }: { item: ServiceDetail }) {
 /** Services detail: image + title + body (existing design) */
 function DefaultServiceDetailContent({ item }: { item: ServiceDetail }) {
   const detailRef = useDetailReveal(item.title);
+  const contentImage = item.detailImage || item.image;
+  const contentImageAlt =
+    item.detailAlt || item.alt || item.title;
 
   return (
     <article ref={detailRef} className="w-full max-w-[760px]">
-      <div
-        className="h-[320px] w-full rounded-[20px] bg-[#E0E0E0] max-sm:h-[220px]"
-        data-gsap-reveal
-      />
+      {contentImage ? (
+        <div
+          className="relative h-[320px] w-full overflow-hidden rounded-[20px] bg-[#E0E0E0] max-sm:h-[220px]"
+          data-gsap-reveal
+        >
+          <Image
+            src={contentImage}
+            alt={contentImageAlt}
+            fill
+            sizes="(max-width: 768px) 100vw, 760px"
+            className="object-cover"
+            priority
+          />
+        </div>
+      ) : (
+        <div
+          className="h-[320px] w-full rounded-[20px] bg-[#E0E0E0] max-sm:h-[220px]"
+          data-gsap-reveal
+        />
+      )}
 
       <div data-gsap-detail="body">
         <h2 className="mt-8 text-[40px] leading-[1.1] font-bold text-[#222222] max-sm:text-[28px]">
@@ -484,55 +560,47 @@ function ServiceDetailContent({ item }: { item: ServiceDetail }) {
 }
 
 export default function ServicesDirectory() {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const pathSlug =
-    pathname && pathname !== "/services"
-      ? pathname.replace(/^\/+/, "")
-      : null;
-  const pestSlugMatch = pathSlug ? resolvePestSlug(pathSlug) : null;
-  const serviceSlugMatch =
-    !pestSlugMatch && pathSlug ? resolveServiceSlug(pathSlug) : null;
-
-  const pestParam = searchParams.get("pest");
-  const typeParam = searchParams.get("type");
-  const serviceParam = searchParams.get("service");
-  const pestFromUrl =
-    pestSlugMatch?.pestIndex ?? parseIndex(pestParam, pestTreatments.length);
-  const serviceFromUrl =
-    serviceSlugMatch?.serviceIndex ??
-    parseIndex(serviceParam, serviceOptions.length);
-  const pestQuery = pestParam;
-  const typeQuery = typeParam;
-  const serviceQuery = serviceParam;
-
-  const pestForTypes =
-    pestFromUrl != null ? pestTreatments[pestFromUrl] : null;
-  const types = pestForTypes?.types ?? [];
-  const typeFromUrl =
-    pestSlugMatch != null
-      ? pestSlugMatch.typeIndex
-      : parseIndex(typeQuery, types.length);
-
-  // Type detail mode: only when a pest has types and type is valid
-  const isTypeDetail =
-    pestFromUrl != null && typeFromUrl != null && types.length > 0;
-
-  // Manual sidebar clicks override URL until the route changes
-  const [override, setOverride] = useState<ActiveSelection | null>(null);
+  const { selection, openPest, openType, openService } = usePestShell();
+  const sidebarPanelRef = useRef<HTMLDivElement>(null);
+  const isTypeDetail = selection.mode === "type";
+  const prevTypeDetail = useRef(isTypeDetail);
 
   useEffect(() => {
-    setOverride(null);
-  }, [pathname, pestQuery, typeQuery, serviceQuery]);
+    if (prevTypeDetail.current === isTypeDetail) return;
+    prevTypeDetail.current = isTypeDetail;
 
-  if (isTypeDetail && pestForTypes) {
+    const panel = sidebarPanelRef.current;
+    if (!panel) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const tween = gsap.fromTo(
+      panel,
+      { opacity: 0, x: -18 },
+      {
+        opacity: 1,
+        x: 0,
+        duration: 0.4,
+        ease: "power2.out",
+        clearProps: "transform",
+      },
+    );
+
+    return () => {
+      tween.kill();
+    };
+  }, [isTypeDetail]);
+
+  if (selection.mode === "type") {
+    const pestForTypes = pestTreatments[selection.pestIndex];
+    const types = pestForTypes?.types ?? [];
+    const activeType = types[selection.typeIndex];
+    if (!pestForTypes || !activeType) return null;
+
     const shortName = getPestShortName(pestForTypes.title);
     const pluralName = shortName.endsWith("s") ? shortName : `${shortName}s`;
     const typeItems = types.map((type) => ({
       title: formatPestTypeName(type.name),
     }));
-    const activeType = types[typeFromUrl];
 
     return (
       <section
@@ -540,30 +608,27 @@ export default function ServicesDirectory() {
         data-gsap-section="directory"
       >
         <div className="grid w-full grid-cols-[minmax(0,416px)_minmax(0,1fr)] items-start gap-20 pr-16 max-lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] max-lg:gap-12 max-lg:pr-10 max-md:grid-cols-1 max-md:gap-10 max-md:pr-0">
-          <div className="flex w-full max-w-[416px] flex-col gap-10">
-            <nav
-              aria-label={`Types of ${pluralName}`}
-              data-gsap-sidebar
-            >
+          <div
+            ref={sidebarPanelRef}
+            className="flex w-full max-w-[416px] flex-col gap-10"
+          >
+            <nav aria-label={`Types of ${pluralName}`} data-gsap-sidebar>
               <h2 className="mb-4 text-[28px] leading-none font-bold text-[#111111] max-sm:text-[24px]">
                 Types of {pluralName}
               </h2>
               <DirectorySidebarList
                 items={typeItems}
-                activeIndex={typeFromUrl}
+                activeIndex={selection.typeIndex}
                 onSelect={(index) => {
-                  router.push(getPestHref(pestFromUrl, index), {
-                    scroll: false,
-                  });
+                  openType(selection.pestIndex, index);
                 }}
               />
             </nav>
           </div>
 
-          {/* Offset matches sidebar h2 (28px) + mb-4 so detail lines up with the list */}
           <div className="mt-11 min-w-0 pr-0 max-md:mt-0">
             <PestTypeDetailContent
-              key={`type-${pestFromUrl}-${typeFromUrl}`}
+              key={`type-${selection.pestIndex}-${selection.typeIndex}`}
               pest={pestForTypes}
               type={activeType}
             />
@@ -573,19 +638,13 @@ export default function ServicesDirectory() {
     );
   }
 
-  const active: ActiveSelection =
-    override ??
-    (pestFromUrl != null
-      ? { group: "pest", index: pestFromUrl }
-      : {
-          group: "service",
-          index: serviceFromUrl ?? 0,
-        });
-
+  const activeGroup = selection.mode === "pest" ? "pest" : "service";
+  const activeIndex =
+    selection.mode === "pest" ? selection.pestIndex : selection.serviceIndex;
   const activeItem =
-    active.group === "pest"
-      ? pestTreatments[active.index]
-      : serviceOptions[active.index];
+    activeGroup === "pest"
+      ? pestTreatments[activeIndex]
+      : serviceOptions[activeIndex];
 
   const hasFaqs = Boolean(activeItem.faqs && activeItem.faqs.length > 0);
 
@@ -597,19 +656,36 @@ export default function ServicesDirectory() {
       data-gsap-section="directory"
     >
       <div className="grid w-full grid-cols-[minmax(0,416px)_minmax(0,1fr)] items-start gap-20 pr-16 max-lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] max-lg:gap-12 max-lg:pr-10 max-md:grid-cols-1 max-md:gap-10 max-md:pr-0">
-        <div className="flex w-full max-w-[416px] flex-col gap-10">
+        <div
+          ref={sidebarPanelRef}
+          className="flex w-full max-w-[416px] flex-col gap-10"
+        >
           <nav aria-label="Pest Treatments" data-gsap-sidebar>
             <h2 className="mb-4 text-[28px] leading-none font-bold text-[#111111] max-sm:text-[24px]">
               Pest Treatments
             </h2>
             <DirectorySidebarList
-              items={pestTreatments.map((pest) => ({
+              items={getPestListingTreatments().map((pest) => ({
                 title: getPestDisplayName(pest.title),
               }))}
-              activeIndex={active.group === "pest" ? active.index : null}
+              activeIndex={
+                activeGroup === "pest"
+                  ? (() => {
+                      const listingIndex = getPestListingTreatments().findIndex(
+                        (pest) =>
+                          pest.title === pestTreatments[activeIndex]?.title,
+                      );
+                      return listingIndex >= 0 ? listingIndex : null;
+                    })()
+                  : null
+              }
               onSelect={(index) => {
-                setOverride({ group: "pest", index });
-                router.push(getPestHref(index), { scroll: false });
+                const pest = getPestListingTreatments()[index];
+                const pestIndex = pestTreatments.findIndex(
+                  (item) => item.title === pest?.title,
+                );
+                if (pestIndex < 0) return;
+                openPest(pestIndex);
               }}
             />
           </nav>
@@ -619,27 +695,41 @@ export default function ServicesDirectory() {
               Our Services
             </h2>
             <DirectorySidebarList
-              items={serviceOptions}
-              activeIndex={active.group === "service" ? active.index : null}
+              items={getServiceListingOptions()}
+              activeIndex={
+                activeGroup === "service"
+                  ? (() => {
+                      const listingIndex = getServiceListingOptions().findIndex(
+                        (service) =>
+                          service.title ===
+                          serviceOptions[activeIndex]?.title,
+                      );
+                      return listingIndex >= 0 ? listingIndex : null;
+                    })()
+                  : null
+              }
               onSelect={(index) => {
-                setOverride({ group: "service", index });
-                router.push(getServiceHref(index), { scroll: false });
+                const service = getServiceListingOptions()[index];
+                const serviceIndex = serviceOptions.findIndex(
+                  (item) => item.title === service?.title,
+                );
+                if (serviceIndex < 0) return;
+                openService(serviceIndex);
               }}
             />
           </nav>
         </div>
 
-        {/* Offset matches sidebar h2 (28px) + mb-4 so images/content align with the list */}
         <div className="mt-11 min-w-0 pr-0 max-md:mt-0">
-          {active.group === "pest" ? (
+          {activeGroup === "pest" ? (
             <PestDetailContent
-              key={`pest-${active.index}`}
+              key={`pest-${activeIndex}`}
               item={activeItem}
-              pestIndex={active.index}
+              pestIndex={activeIndex}
             />
           ) : (
             <ServiceDetailContent
-              key={`service-${active.index}`}
+              key={`service-${activeIndex}`}
               item={activeItem}
             />
           )}
@@ -653,7 +743,7 @@ export default function ServicesDirectory() {
         >
           <ServicesFaq
             title={
-              active.group === "pest"
+              activeGroup === "pest"
                 ? getPestDisplayName(activeItem.title)
                 : activeItem.title
             }

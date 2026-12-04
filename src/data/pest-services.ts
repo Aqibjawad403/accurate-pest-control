@@ -32,6 +32,8 @@ export type PestType = {
   /** Display label, e.g. "ARGENTINE ANTS" */
   name: string;
   image?: string;
+  /** Accessible alt text for `image` */
+  alt?: string;
   /** Detail page headline */
   headline?: string;
   /** Detail page body paragraphs */
@@ -41,8 +43,16 @@ export type PestType = {
 
 export type ServiceDetail = {
   title: string;
-  /** Listing / card image (e.g. /pests page rows) */
+  /** Listing / card / banner image (e.g. /pests page rows) */
   image?: string;
+  /** Accessible alt text for `image` */
+  alt?: string;
+  /** Service detail content image (below banner; falls back to `image`) */
+  detailImage?: string;
+  /** Accessible alt text for `detailImage` */
+  detailAlt?: string;
+  /** Short blurb used on listing cards (falls back to paragraphs[0]) */
+  listingBlurb?: string;
   /** Short blurb used on listing cards */
   paragraphs: string[];
   /** Detail page headline (pest pages) */
@@ -71,9 +81,10 @@ export type ServiceDetail = {
   faqs?: ServiceFaq[];
 };
 
-/** "ANTS (Treatment)" → "ANTS" (keeps live-site casing) */
+/** "ANTS (Treatment)" → "Ants", "BED BUGS (Treatment)" → "Bed bugs" */
 export function getPestDisplayName(title: string): string {
-  return title.replace(/\s*\(Treatment\)\s*/i, "").trim();
+  const name = title.replace(/\s*\(Treatment\)\s*/i, "").trim().toLowerCase();
+  return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
 /** "ANT (Treatment)" → "Ant" */
@@ -255,6 +266,26 @@ export function getAllPestPageSlugs(): string[] {
   return [...slugs];
 }
 
+/** Pest listing rows on /pests — through Wasps; fumigation lives under Services */
+export function getPestListingTreatments(): ServiceDetail[] {
+  const fumigationIndex = (PEST_PAGE_SLUGS as readonly string[]).indexOf(
+    "fumigation",
+  );
+  if (fumigationIndex < 0) return pestTreatments;
+  return pestTreatments.slice(0, fumigationIndex);
+}
+
+/** Service listing rows on /services — management solutions (not wasp control) */
+export function getServiceListingOptions(): ServiceDetail[] {
+  return serviceOptions.filter((_, index) => {
+    return SERVICE_PAGE_SLUGS[index] !== "wasp-control";
+  });
+}
+
+export function getListingBlurb(item: ServiceDetail): string {
+  return item.listingBlurb?.trim() || item.paragraphs[0] || "";
+}
+
 /** Subtype cards + detail copy; pass images in the same order as names */
 function dummyTypes(
   pestLabel: string,
@@ -295,6 +326,7 @@ export const pestTreatments: ServiceDetail[] = [
   {
     title: "ANTS (Treatment)",
     image: "/pests/ants/ant.webp",
+    alt: "Ant control in Dubai, close-up of an ant on a textured surface",
     paragraphs: [
       "Ant pest control successfully destroys hidden nests, gets rid of active colonies, and makes sure ants don't come back to infest your house or place of business.",
     ],
@@ -334,6 +366,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "ARGENTINE ANTS",
         image:
           "/pests/ants/Argentine_Ants_Gathering_on_a_Surface_Near_Food_Remains-1C07zQUI.webp",
+        alt: "Argentine Ants pest control in Dubai",
         headline: "About Argentine Ants",
         paragraphs: [
           "The tiny, light to dark brown Argentine ants (Linepithema humile) are famous for establishing large colonies and breaking into houses and other structures. Originating in South America, these ants have spread all over the world and are especially tenacious in hot climates like Dubai. They frequently enter through foundations, pipes, and cracks and are attracted to moist, sugary meals. Their sheer numbers and ability to relocate quickly make professional control necessary.",
@@ -395,6 +428,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "PAVEMENT ANTS",
         image:
           "/pests/ants/Pavement_Ant_Close-Up_Crawling_on_Rocky_Outdoor_Surface-xbOSSqrz.webp",
+        alt: "Pavement Ants pest control in Dubai",
         headline: "About Pavement Ants",
         paragraphs: [
           "Small, dark brown to black ants called pavement ants (Tetramorium caespitum) frequently make their nests beneath roadways, sidewalks, and building foundations. These ants often make their way indoors through cracks and crevices, especially in search of food. While they’re not aggressive, their persistence and colony size can cause ongoing issues for both homes and businesses in Dubai.",
@@ -455,6 +489,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "PHARAOH ANTS",
         image:
           "/pests/ants/Pharaoh_Ants_Moving_in_Group_Formation_on_Indoor_Surface-BF7hHqrC.webp",
+        alt: "Pharaoh Ants pest control in Dubai",
         headline: "About Pharaoh Ants",
         paragraphs: [
           "The tiny, light yellow to reddish ants with darker abdomens are known as pharaoh ants (Monomorium pharaonis). Despite their small size, they are among the most troublesome indoor pests, particularly in hospitals, restaurants, and residential buildings. Known for forming multiple colonies and splitting when disturbed, they require advanced control strategies beyond standard ant treatments.",
@@ -511,6 +546,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "CARPENTER ANTS",
         image:
           "/pests/ants/Carpenter_Ant_Close-Up_on_Indoor_Surface_Floor-CAOi_tXH.webp",
+        alt: "Carpenter Ants pest control in Dubai",
         headline: "About Carpenter Ants",
         paragraphs: [
           "Carpenter ants are large ants that are known to bore tunnels into wood in order to build nests. While they don't consume wood like termites, their excavation can cause serious structural damage over time. Often black or dark brown, these ants are commonly found in wooden structures, wall voids, and damp areas. Quick identification and treatment are essential to avoid costly repairs.",
@@ -572,7 +608,9 @@ export const pestTreatments: ServiceDetail[] = [
   },
   {
     title: "COCKROACHES (Treatment)",
-    image: "/pests/cockroaches/cockroch.webp",
+    image: "/pests/cockroach-control-dubai-sofa-inspection.webp",
+    alt:
+      "Cockroach control in Dubai, inspection of a grey sofa with torch light",
     paragraphs: [
       "Cockroach killer services properly target concealed locations, remove infestations quickly, and stop cockroach growth in the future.",
     ],
@@ -612,6 +650,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "GERMAN COCKROACH",
         image:
           "/pests/cockroaches/A_Close-Up_Image_of_a_German_Cockroach_on_Leaf-CbbxhcCv.webp",
+        alt: "German Cockroach pest control in Dubai",
         headline: "About German Cockroach",
         paragraphs: [
           "Among the most common and persistent indoor pests, German cockroaches thrive in warm, humid spaces like bathrooms and kitchens. Their small size and high potential for infestation make them a major problem in homes and businesses. Because they breed quickly and hide in hard-to-reach areas, prompt German cockroach pest control is essential for hygiene and safety.",
@@ -668,6 +707,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "BROWN-BANDED COCKROACH",
         image:
           "/pests/cockroaches/Brown-Banded_Cockroach_Close-Up_on_Indoor_Surface-BHA5Tuhf.webp",
+        alt: "Brown-Banded Cockroach pest control in Dubai",
         headline: "About Brown-Banded Cockroach",
         paragraphs: [
           "One of the most elusive cockroach species, the brown-banded cockroach prefers warm, dry environments. Unlike other cockroach species, it tends to stay above ground, often hiding behind picture frames, inside cabinets, and within electronics. Though smaller in size, its secretive behavior and fast reproduction make it a stubborn pest in homes and offices across the UAE.",
@@ -725,6 +765,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "SMOKY BROWN COCKROACH",
         image:
           "/pests/cockroaches/Smokybrown_Cockroach_Resting_on_a_Green_Leaf_Surface-l98kKixZ.webp",
+        alt: "Smoky Brown Cockroach pest control in Dubai",
         headline: "About Smoky Brown Cockroach",
         paragraphs: [
           "Among the many types of cockroaches found in UAE homes and gardens, the smoky brown cockroach stands out for its large size, glossy dark brown body, and strong flying ability. These pests are mostly active at night and are often seen flying toward lights in humid outdoor environments.",
@@ -782,6 +823,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "ORIENTAL COCKROACH",
         image:
           "/pests/cockroaches/Oriental_Cockroach_Crawling_on_Damp_Surface-3y66mqtN.webp",
+        alt: "Oriental Cockroach pest control in Dubai",
         headline: "About Oriental Cockroach",
         paragraphs: [
           "The Oriental cockroach is one of the more secretive and resilient cockroach species found in the UAE. Classified as the “water bug,” it is frequently found in basements, waterways, and beneath sinks, and thrives in moist, dark environments.",
@@ -831,6 +873,7 @@ export const pestTreatments: ServiceDetail[] = [
   {
     title: "BED BUGS (Treatment)",
     image: "/pests/bedbugs/bedbug.webp",
+    alt: "Bed bug control in Dubai, close-up of a bed bug on fabric",
     paragraphs: [
       "Bed bug treatment safely targets infected bedding, furniture and room corners to get rid of eggs, tiny insects and adults.",
     ],
@@ -870,6 +913,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "CIMEX LECTULARIUS",
         image:
           "/pests/bedbugs/Close-Up_of_Cimex_lectularius_Bed_Bug_on_Fabric-B-2htMy2.webp",
+        alt: "Cimex Lectularius pest control in Dubai",
         headline: "About Cimex lectularius (Common Bed Bug)",
         paragraphs: [
           "Cimex lectularius is the scientific name for the common bed bug found in homes, hotels, and apartments worldwide. These small, reddish-brown insects feed on human blood and are most active at night. They have flat, oval bodies and may go months without feeding. While they do not spread disease, they can cause discomfort, allergic reactions, and psychological stress, making timely bed bug control important.",
@@ -928,6 +972,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "CIMEX HEMIPTERUS",
         image:
           "/pests/bedbugs/Close-Up_View_of_Cimex_hemipterus_on_Fabric_Surface-BnuKtd88.webp",
+        alt: "Cimex Hemipterus pest control in Dubai",
         headline: "About Cimex hemipterus (Tropical Bed Bug)",
         paragraphs: [
           "Cimex hemipterus is the tropical relative of the common bed bug and is commonly found in humid regions like the UAE. These reddish-brown insects are slightly longer than their temperate counterparts and are known for persistent feeding behavior. Active primarily at night, they hide in mattresses, furniture, and small cracks, feeding on human blood and causing itchy welts, disturbed sleep, and anxiety.",
@@ -988,6 +1033,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "BAT BUGS",
         image:
           "/pests/bedbugs/Close-Up_of_Bat_Bug_Cimex_adjunctus_on_Wood_Surface-D4vq902l.webp",
+        alt: "Bat Bugs pest control in Dubai",
         headline: "About Bat Bugs (Cimex adjunctus)",
         paragraphs: [
           "Bat bugs look almost identical to young bed bugs, which often leads to misidentification. Though similar to Cimex lectularius, they primarily feed on bats and are usually found in attics, wall voids, or near chimneys where bats nest. When bats leave or die, bat bugs may migrate indoors and bite humans. They don’t spread disease, but can cause itching, irritation, and allergic reactions, requiring prompt action.",
@@ -1048,6 +1094,7 @@ export const pestTreatments: ServiceDetail[] = [
   {
     title: "RODENTS (Treatment)",
     image: "/pests/rodents/rodents.webp",
+    alt: "Rodent control in Dubai, close-up of a rat on the ground",
     paragraphs: [
       "Rodent control Dubai is for the purpose of keeping rats from returning to properties. Our experts remove breeding places and block all points of entry.",
     ],
@@ -1086,6 +1133,7 @@ export const pestTreatments: ServiceDetail[] = [
       {
         name: "HOUSE MOUSE",
         image: "/pests/rodents/Small_House_Mouse_on_Outdoor_Ground-B6KRN0JU.webp",
+        alt: "House Mouse pest control in Dubai",
         headline: "About House Mouse (Mus musculus)",
         paragraphs: [
           "The house mouse is a tiny but highly destructive rodent, commonly found in urban environments, including homes, restaurants, and warehouses. Known for its adaptability and rapid reproduction, the house mouse poses serious health and hygiene risks if not properly managed. Quick pest control is essential to prevent infestation and structural damage.",
@@ -1136,6 +1184,7 @@ export const pestTreatments: ServiceDetail[] = [
       {
         name: "ROOF RAT",
         image: "/pests/rodents/Roof_Rat_on_a_Building_Surface-DTjRpoCK.webp",
+        alt: "Roof Rat pest control in Dubai",
         headline: "About Roof Rat (Rattus rattus)",
         paragraphs: [
           "The roof rat, also known as the black rat or ship rat, is a sleek and agile rodent commonly found in urban areas. Unlike the Norway rat, the roof rat prefers elevated spaces and nests in roofs, attics, trees, and false ceilings. Its presence poses serious health and safety risks, and prompt rat control is essential to prevent damage and contamination.",
@@ -1192,6 +1241,7 @@ export const pestTreatments: ServiceDetail[] = [
       {
         name: "BANDICOOT RAT",
         image: "/pests/rodents/Bandicoot_Rat_on_Ground-D6xNxCsr.webp",
+        alt: "Bandicoot Rat pest control in Dubai",
         headline: "About Bandicoot Rat (Bandicota bengalensis)",
         paragraphs: [
           "The bandicoot rat is a large, aggressive rodent commonly found in agricultural zones, drains, and city outskirts. Known for its destructive burrowing and bold behavior, this rat species can cause extensive damage to property and crops. Without timely rat control, infestations can grow quickly and become hard to manage.",
@@ -1251,6 +1301,7 @@ export const pestTreatments: ServiceDetail[] = [
       {
         name: "NORWAY RAT",
         image: "/pests/rodents/Norway_Rat_Sitting_Indoors-gE1YlM1e.webp",
+        alt: "Norway Rat pest control in Dubai",
         headline: "About Norway Rat (Rattus norvegicus)",
         paragraphs: [
           "The Norway rat, also called the brown rat or sewer rat, is a large, aggressive rodent known for its destructive habits and strong survival instincts. Commonly found in sewers, basements, and ground-level structures, this pest poses a major health and hygiene threat in urban areas. Due to its resilience, the Norway rat requires comprehensive pest solutions to eliminate it effectively.",
@@ -1313,7 +1364,8 @@ export const pestTreatments: ServiceDetail[] = [
   },
   {
     title: "FLIES (Treatment)",
-    image: "/pests/flies/flies.webp",
+    image: "/pests/fly-control-dubai-leaf.webp",
+    alt: "Fly control in Dubai, metallic green insect with red eyes on a leaf",
     paragraphs: [
       "Fly control services help to keep your living space safe, clean, and fly-free by removing places of breeding sites and sanitising important locations.",
     ],
@@ -1352,6 +1404,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "HOUSE FLY",
         image:
           "/pests/flies/Close-Up_View_of_a_House_Fly_Resting_on_a_Leaf-DAZ2LLmD.webp",
+        alt: "House Fly pest control in Dubai",
         headline: "About the House Fly",
         paragraphs: [
           "One of the most widespread indoor pests in Dubai, the house fly is more than a nuisance. It breeds rapidly, feeds on waste, and can spread bacteria and viruses. Flies land on food, kitchen counters, garbage bins, and even skin, contaminating the surfaces they touch. Understanding their habits and how quickly they reproduce is key to stopping an infestation early.",
@@ -1404,6 +1457,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "CLUSTER FLY",
         image:
           "/pests/flies/Cluster_Fly_Resting_on_Bright_Green_Leaf_Surface-BxZf3aPq.webp",
+        alt: "Cluster Fly pest control in Dubai",
         headline: "About the Cluster Fly",
         paragraphs: [
           "Often mistaken for house flies, the cluster fly is slower-moving, quieter, and known for gathering in large numbers around windows and storage areas, especially during cooler months. Unlike house flies, cluster flies do not reproduce indoors or feed on garbage; they enter homes seeking warmth and shelter. Though harmless, their large groups and tendency to reappear year after year make them a persistent nuisance for many Dubai residents.",
@@ -1456,6 +1510,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "FRUIT FLY",
         image:
           "/pests/flies/Fruit_Fly_Standing_on_Soft_Organic_Surface-DIicEmDv.webp",
+        alt: "Fruit Fly pest control in Dubai",
         headline: "About the Fruit Fly",
         paragraphs: [
           "Small but persistent, the fruit fly is a common invader of kitchens, markets, and restaurants across Dubai. Ripening fruits, vegetables, and sweet leftovers attract these flies, which spread quickly and are challenging to remove. While they don’t bite, their presence is unsanitary and frustrating, especially in food preparation areas where hygiene is critical.",
@@ -1508,7 +1563,9 @@ export const pestTreatments: ServiceDetail[] = [
   },
   {
     title: "MOSQUITOES (Treatment)",
-    image: "/pests/mosquitoes/mosquito.webp",
+    image: "/pests/mosquito-control-dubai-skin.webp",
+    alt:
+      "Mosquito control in Dubai, close-up feeding on skin, abdomen full red",
     paragraphs: [
       "Mosquito fumigation protects your area from future mosquito infestations by destroying adult mosquitoes and focusing on areas where they breed.",
     ],
@@ -1546,6 +1603,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "AEDES MOSQUITO",
         image:
           "/pests/mosquitoes/Aedes_Mosquito_Feeding_on_Human_Skin_Surface-BKw65ZKU.webp",
+        alt: "Aedes Mosquito pest control in Dubai",
         headline: "About the Aedes Mosquito",
         paragraphs: [
           "The Aedes mosquito is one of the most concerning mosquito species found in Dubai and across the UAE. Recognizable by its black-and-white striped body and legs, it can carry dengue, chikungunya, and Zika viruses. Unlike many other species, it bites during the day, especially in the early morning and late afternoon, and breeds in clean, stagnant water. Its eggs can survive dry conditions for months, making control challenging without professional intervention.",
@@ -1598,6 +1656,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "ANOPHELES MOSQUITO",
         image:
           "/pests/mosquitoes/Anopheles_Mosquito_Drawing_Blood_from_Human_Skin-DzK3o2Li.webp",
+        alt: "Anopheles Mosquito pest control in Dubai",
         headline: "About the Anopheles Mosquito",
         paragraphs: [
           "The Anopheles mosquito is a known malaria vector in many regions. With its slender body, long legs, and angled resting posture, it is sometimes mistaken for a larger mosquito. Unlike Aedes mosquitoes, Anopheles mosquitoes primarily bite at night, making evening protection important.",
@@ -1651,6 +1710,7 @@ export const pestTreatments: ServiceDetail[] = [
       {
         name: "CULEX MOSQUITO",
         image: "/pests/mosquitoes/Mosquitos_Flying_Around_Plants_in_Outdoor_Area.webp",
+        alt: "Culex Mosquito pest control in Dubai",
         headline: "About the Culex Mosquito",
         paragraphs: [
           "The Culex mosquito is a common night-biting species found throughout Dubai and the UAE. Though smaller in size, it can pose health risks and is often noticed around homes during the evening.",
@@ -1723,7 +1783,8 @@ export const pestTreatments: ServiceDetail[] = [
   },
   {
     title: "SPIDERS (Treatment)",
-    image: "/pests/spiders/spider.webp",
+    image: "/pests/spider-control-dubai-web.webp",
+    alt: "Spider control in Dubai, orange body in the centre of a fine web",
     paragraphs: [
       "Spider control services clean cobwebs, sanitise contaminated areas and maintain a safe and spider-free atmosphere all year long.",
     ],
@@ -1762,6 +1823,7 @@ export const pestTreatments: ServiceDetail[] = [
       {
         name: "HOUSE SPIDER",
         image: "/pests/spiders/Spider_on_Web_in_Dark_Environment_Close_View.webp",
+        alt: "House Spider pest control in Dubai",
         headline: "About the House Spider",
         paragraphs: [
           "House spiders are among the most common indoor arachnids found in homes across Dubai. Typically non-aggressive, they often build messy webs in corners, basements, or near ceilings to catch insects. While most are harmless, some species can cause concern because of their fast reproduction and tendency to hide in furniture or storage. Regardless of their level of threat, no one enjoys sharing their home with spiders.",
@@ -1813,6 +1875,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "JUMPING SPIDER",
         image:
           "/pests/spiders/Jumping_Spider_Resting_Calmly_on_Green_Leaf_Surface-DcE_FSQ0.webp",
+        alt: "Jumping Spider pest control in Dubai",
         headline: "About the Jumping Spider",
         paragraphs: [
           "Unlike web-building species, jumping spiders are active hunters known for their remarkable vision and speed. While small, their sudden leaps and curious movements often catch people off guard. Though generally harmless to humans, their unpredictable behavior and quick movement can make them difficult to manage without professional help.",
@@ -1864,6 +1927,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "BLACK WIDOW SPIDER",
         image:
           "/pests/spiders/Removing_Spider_Webs_from_Home_Corners_Safely-EAkzEu1S.webp",
+        alt: "Black Widow Spider pest control in Dubai",
         headline: "About the Black Widow Spider",
         paragraphs: [
           "The black widow spider is one of the most venomous spiders found in residential environments. Recognized by its shiny black body and red hourglass marking, it prefers dark, undisturbed areas such as garages, basements, and storage sheds. Bites are rare and usually defensive, but can pose serious health risks, especially to children and older adults, requiring prompt attention.",
@@ -1912,7 +1976,9 @@ export const pestTreatments: ServiceDetail[] = [
   },
   {
     title: "TERMITES (Treatment)",
-    image: "/pests/termites/termites.webp",
+    image: "/pests/termite-control-dubai-wood.webp",
+    alt:
+      "Termite control in Dubai, two insects feeding on damaged wood close-up",
     paragraphs: [
       "Anti-termite treatments shield your foundation, remove underlying colonies, and stop homes and businesses from suffering structural damage.",
     ],
@@ -1952,6 +2018,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "SUBTERRANEAN TERMITES",
         image:
           "/pests/termites/Close-Up_View_of_Subterranean_Termite_on_Outdoor_Surface-MQ0u9Q5k.webp",
+        alt: "Subterranean Termites pest control in Dubai",
         headline: "About Subterranean Termites",
         paragraphs: [
           "Subterranean termites are among the most destructive species, silently invading homes through soil contact and moisture-rich entry points. Often hidden underground or within walls, they form massive colonies that feed on wooden structures around the clock. These termites thrive in dark, moist environments and frequently remain undetected until serious structural damage occurs. Prompt termite service is crucial to protect your home or business from long-term losses.",
@@ -2004,6 +2071,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "DRYWOOD TERMITES",
         image:
           "/pests/termites/Drywood_Termites_Colony_Inside_Wood_Structure-BSKy2i_d.webp",
+        alt: "Drywood Termites pest control in Dubai",
         headline: "About Drywood Termites",
         paragraphs: [
           "Drywood termites do not need contact with soil to survive. These pests live and feed directly within wooden structures, from furniture and floorboards to wall frames and decorative pieces. In dry and warm climates like Dubai, they pose a serious threat to homes, especially where moisture levels are low but wood is abundant.",
@@ -2054,6 +2122,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "FORMOSAN TERMITES",
         image:
           "/pests/termites/Formosan_Termites_Active_on_Wooden_Surface_Texture-DiarcTnP.webp",
+        alt: "Formosan Termites pest control in Dubai",
         headline: "About Formosan Termites",
         paragraphs: [
           "Formosan termites are among the most aggressive and damaging types of termites. Originating in Asia, they have spread to warm regions and can quickly cause structural damage in places like Dubai. Formosan colonies are massive and feed around the clock, attacking everything from support beams and flooring to books and insulation.",
@@ -2105,6 +2174,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "DAMPWOOD TERMITES",
         image:
           "/pests/termites/Close-Up_View_of_Dampwood_Termite_on_Wood_Surface-C9AOd3Z1.webp",
+        alt: "Dampwood Termites pest control in Dubai",
         headline: "About Dampwood Termites",
         paragraphs: [
           "Dampwood termites prefer wet, decomposing wood and are larger than many termite species. Unlike subterranean termites, they don’t need soil contact, making them a concern in high-humidity environments or homes with plumbing issues. These pests can quietly damage structural beams, door frames, carpets, and furniture.",
@@ -2159,7 +2229,8 @@ export const pestTreatments: ServiceDetail[] = [
   },
   {
     title: "VENOMOUS (Treatment)",
-    image: "/pests/venomous/venomous.webp",
+    image: "/pests/snake-control-dubai-branch.webp",
+    alt: "Snake control in Dubai, black reptile with yellow bands on wood",
     paragraphs: [
       "Venomous pest is aimed at finding and eliminating snakes found around residential areas in a safe manner to avoid bites, concealment, and re-entering.",
     ],
@@ -2192,6 +2263,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "ARABIAN COBRA",
         image:
           "/pests/venomous/Arabian_Cobra_Displaying_Hood_in_Natural_Habitat-DJel6wTG.webp",
+        alt: "Arabian Cobra pest control in Dubai",
         headline: "About the Arabian Cobra",
         paragraphs: [
           "The Arabian cobra is one of the most dangerous venomous snakes found in the Arabian Peninsula, including some outskirts of Dubai. Easily identified by its hooded neck and hissing posture, this snake prefers dry, rocky environments but can occasionally enter human settlements, especially villas near desert landscapes, construction sites, or neglected storage areas.",
@@ -2255,6 +2327,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "SAND BOA",
         image:
           "/pests/venomous/Spotted_Sand_Boa_Resting_on_Desert_Sand_Surface-CFfwCfWn.webp",
+        alt: "Sand Boa pest control in Dubai",
         headline: "About the Sand Boa",
         paragraphs: [
           "The sand boa is a non-venomous, burrowing snake commonly found in arid regions like the outskirts of Dubai. Recognized by its short, thick body and blunt tail, this species prefers loose, sandy soil where it can remain hidden beneath the surface. While not dangerous to humans, its sudden appearance in gardens, garages, or desert-facing villas can alarm residents unfamiliar with its behavior.",
@@ -2314,6 +2387,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "ARABIAN HORNED VIPER",
         image:
           "/pests/venomous/Arabian_Horned_Viper_Resting_on_Desert_Sand_Surface-DyKunnkr.webp",
+        alt: "Arabian Horned Viper pest control in Dubai",
         headline: "About the Arabian Horned Viper",
         paragraphs: [
           "The Arabian horned viper is a venomous, desert-dwelling snake known for the distinctive horn-like scales above its eyes and its ability to move quickly across sandy terrain. Native to arid regions of the Arabian Peninsula, it can occasionally be found near the outskirts of Dubai, especially in desert-adjacent communities, construction zones, or farms.",
@@ -2377,7 +2451,9 @@ export const pestTreatments: ServiceDetail[] = [
   },
   {
     title: "BIRDS (Treatment)",
-    image: "/pests/birds/bird.webp",
+    image: "/pests/bird-control-dubai-perched.webp",
+    alt:
+      "Bird control in Dubai, colourful roller perched on a dry branch",
     paragraphs: [
       "Bird control handles nests, droppings, and roosting areas safely with humane deterrents to guard rooftops, vents, and rooftop property areas.",
     ],
@@ -2416,6 +2492,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "COMMON MYNA",
         image:
           "/pests/birds/Close-Up_of_a_Common_Myna_Bird_on_Park_Bench-DlnJQH0G.webp",
+        alt: "Common Myna pest control in Dubai",
         headline: "About the Common Myna",
         paragraphs: [
           "One of the most common birds in Dubai, the Common Myna can be identified by its brown body, black head, and bright yellow legs and eye patches. Though these birds may seem harmless at first, they can create problems in urban and suburban environments. Aggressive nesters, mynas may compete with local bird species for nesting locations and food.",
@@ -2470,6 +2547,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "HOUSE SPARROW",
         image:
           "/pests/birds/House_Sparrow_Resting_on_a_Branch_in_Natural_Habitat-Cd4R0ley.webp",
+        alt: "House Sparrow pest control in Dubai",
         headline: "About the House Sparrow",
         paragraphs: [
           "The house sparrow is one of the most widespread bird species found in urban Dubai. Small, brown-grey, and highly adaptable, these birds commonly nest around rooftops, windows, AC units, and inside wall cavities. While seemingly harmless, sparrow infestations can lead to hygiene problems, property damage, and excessive noise, especially in commercial buildings.",
@@ -2527,6 +2605,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "PIGEONS",
         image:
           "/pests/birds/Pigeon_Standing_on_Ledge_in_an_Urban_Outdoor_Area-DCjSuWtl.webp",
+        alt: "Pigeons pest control in Dubai",
         headline: "About Pigeons",
         paragraphs: [
           "Pigeons are among the most common nuisance birds found across Dubai. They thrive in residential and commercial environments, often nesting on building ledges, rooftops, and air-conditioning units. Their droppings, feathers, and nesting debris can pose health risks.",
@@ -2579,7 +2658,8 @@ export const pestTreatments: ServiceDetail[] = [
   },
   {
     title: "LIZARDS (Treatment)",
-    image: "/pests/lizards/lizard.webp",
+    image: "/pests/lizard-control-dubai-rock.webp",
+    alt: "Lizard control in Dubai, speckled reptile resting on a dark rock",
     paragraphs: [
       "Lizard eradication involves the use of safe repelling to clear walls, ceilings, and rooms of lizards by means of their approved repelling agents.",
     ],
@@ -2618,6 +2698,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "HOUSE GECKO",
         image:
           "/pests/lizards/House_Gecko_on_Wall_Surface_with_Distinct_Orange_Spots.webp",
+        alt: "House Gecko pest control in Dubai",
         headline: "About the House Gecko",
         paragraphs: [
           "The house gecko is a common reptilian intruder in Dubai homes and buildings, easily recognized by its small, agile body, sticky feet, and nocturnal activity. These creatures also help reduce insect populations. However, their sudden appearance indoors, especially in kitchens or bedrooms, often raises concerns about hygiene, odor, and cleanliness.",
@@ -2673,6 +2754,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "MEDITERRANEAN GECKO",
         image:
           "/pests/lizards/Mediterranean_Gecko_Resting_on_Indoor_Wall_Surface-CzmUYJQ3.webp",
+        alt: "Mediterranean Gecko pest control in Dubai",
         headline: "About the Mediterranean Gecko",
         paragraphs: [
           "The Mediterranean gecko is widespread in Dubai and commonly seen clinging to walls, ceilings, and windows during warm nights. Known for its translucent skin, sticky toe pads, and fast movements, it can become a concern in homes or offices if not managed.",
@@ -2726,6 +2808,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "YELLOW-BELLIED HOUSE GECKO",
         image:
           "/pests/lizards/Yellow-bellied_House_Gecko_on_Dark_Background-BLY8swcg.webp",
+        alt: "Yellow-Bellied House Gecko pest control in Dubai",
         headline: "About the Yellow-Bellied House Gecko",
         paragraphs: [
           "The yellow-bellied house gecko is a small, agile lizard that commonly enters Dubai homes, especially at night. Its pale yellow underside, sticky toes, and quick movement across walls and ceilings are characteristic features. Though not harmful to humans, its presence can be unsettling and may indicate a larger insect population nearby.",
@@ -2782,7 +2865,9 @@ export const pestTreatments: ServiceDetail[] = [
   },
   {
     title: "TICKS (Treatment)",
-    image: "/pests/ticks/tick.webp",
+    image: "/pests/tick-control-dubai-grass.webp",
+    alt:
+      "Tick control in Dubai, small brown parasite on the tip of grass blade",
     paragraphs: [
       "Tick treatment is a safe method used to treat lawns, pet areas, and the inside of houses to kill eggs and adult ticks before they infect humans.",
     ],
@@ -2822,6 +2907,7 @@ export const pestTreatments: ServiceDetail[] = [
       {
         name: "DEER TICK",
         image: "/pests/ticks/Tick_Insect_Crawling_on_Leaf_Surface_in_Dubai.webp",
+        alt: "Deer Tick pest control in Dubai",
         headline: "About the Deer Tick",
         paragraphs: [
           "The deer tick, also known as the black-legged tick, is a small parasitic arachnid known to spread diseases such as Lyme disease. In Dubai’s green areas, villa gardens, and pet-friendly communities, these ticks can pose a hidden threat, especially in landscaped properties, parks, and animal shelters.",
@@ -2883,6 +2969,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "LONE STAR TICK",
         image:
           "/pests/ticks/Lone_Star_Tick_Crawling_on_Yellow_Surface-VEZTrnUF.webp",
+        alt: "Lone Star Tick pest control in Dubai",
         headline: "About the Lone Star Tick",
         paragraphs: [
           "The Lone Star tick is an increasingly common parasite in outdoor green spaces, including grassy gardens, wooded areas, and animal shelters in Dubai. It is easily recognized by the distinctive white dot on the female’s back and is known for its painful bite and potential to spread diseases such as ehrlichiosis and Southern tick-associated rash illness (STARI).",
@@ -2944,6 +3031,7 @@ export const pestTreatments: ServiceDetail[] = [
       {
         name: "BROWN DOG TICK",
         image: "/pests/ticks/tick.webp",
+        alt: "Brown Dog Tick pest control in Dubai",
         headline: "About the Brown Dog Tick",
         paragraphs: [
           "The brown dog tick is one of the most persistent tick species in urban environments, particularly in homes, kennels, and pet-care facilities throughout Dubai. Since this species can live its whole life cycle indoors, it can be particularly difficult to eliminate once an infestation has started. Its reddish-brown, flat body becomes engorged after feeding on a dog’s blood, often going unnoticed until the infestation grows.",
@@ -2996,7 +3084,8 @@ export const pestTreatments: ServiceDetail[] = [
   },
   {
     title: "EARWIG (Treatment)",
-    image: "/pests/earwig/earwig.webp",
+    image: "/pests/earwig-control-dubai-leaf.webp",
+    alt: "Earwig control in Dubai, insect with pincers resting on a green leaf",
     paragraphs: [
       "Earwig removal in the homes is in the wet and dark places through specific treatments that kill nest sites, access points, and clear the bugs effectively indoors.",
     ],
@@ -3035,6 +3124,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "EUROPEAN EARWIG",
         image:
           "/pests/earwig/European_Earwig_Close-Up_on_Smooth_Surface-Cmcpv9TJ.webp",
+        alt: "European Earwig pest control in Dubai",
         headline: "About the European Earwig",
         paragraphs: [
           "The European earwig is a common household pest in Dubai, often recognized by its slender, reddish-brown body and distinctive pincers. Despite its alarming appearance, it is mostly a scavenger, feeding on dead matter, plants, and small insects. However, its sudden presence indoors can raise concern, especially when infestations grow unnoticed.",
@@ -3090,6 +3180,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "DESERT EARWIG",
         image:
           "/pests/earwig/Earwig_Hiding_Between_Garden_Leaves_Close-Up_View-Bb_ShWAo.webp",
+        alt: "Desert Earwig pest control in Dubai",
         headline: "About the Desert Earwig",
         paragraphs: [
           "The desert earwig is adapted to dry environments like Dubai and across the UAE. Known for its dark coloration and curved pincers, it is more robust than its European counterpart and often hides in outdoor debris, plant roots, or under stones. Its black appearance can make it easy to mistake for beetles or cockroaches.",
@@ -3145,6 +3236,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "PERISSIA EARWIG",
         image:
           "/pests/earwig/Perrisia_Earwig_Resting_on_Leaf_Surface_Close-Up-i4_xTwSI.webp",
+        alt: "Perissia Earwig pest control in Dubai",
         headline: "About the Perissia Earwig",
         paragraphs: [
           "The Perissia earwig is a lesser-known but increasingly common species in arid and semi-arid regions like Dubai. Known for its slender body, quick movements, and distinctive pincers, it often nests in moist cracks and shaded corners near homes and gardens.",
@@ -3191,7 +3283,9 @@ export const pestTreatments: ServiceDetail[] = [
   },
   {
     title: "WASPS (Treatment)",
-    image: "/pests/wasps/wasp.webp",
+    image: "/pests/wasp-control-dubai-wood.webp",
+    alt:
+      "Wasp control in Dubai, black and yellow insect on rough wood close-up",
     paragraphs: [
       "Wasp control is applied in nests, openings and active sites to eradicate larvae and adults to keep the people and outdoor environments safe.",
     ],
@@ -3230,6 +3324,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "PAPER WASP NEST",
         image:
           "/pests/wasps/Paper_Wasp_Nest_Built_Under_Roof_Eaves_Area-D1Xniwpp.webp",
+        alt: "Paper Wasp Nest pest control in Dubai",
         headline: "About the Paper Wasp Nest",
         paragraphs: [
           "Paper wasps are slender, long-legged stinging insects that build umbrella-shaped nests from chewed wood fibers and saliva. These nests are commonly found under eaves, balconies, sheds, or garden furniture around Dubai homes and commercial properties. While paper wasps help control garden pests, their nests pose a serious risk, especially to children, pets, and people allergic to stings.",
@@ -3285,6 +3380,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "YELLOW JACKET WASP",
         image:
           "/pests/wasps/Close-Up_View_of_a_Yellowjacket_Wasp_on_a_Surface--b6HLRSG.webp",
+        alt: "Yellow Jacket Wasp pest control in Dubai",
         headline: "About the Yellow Jacket Wasp",
         paragraphs: [
           "Often mistaken for bees, yellow jackets are aggressive stinging wasps with distinctive black and yellow bodies. Unlike more docile paper wasps, they are territorial and can sting multiple times, posing risks to people, pets, and outdoor gatherings. Their nests, often hidden underground or inside walls, can grow into large colonies without obvious warning.",
@@ -3340,6 +3436,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "HORNETS WASP",
         image:
           "/pests/wasps/Hornets_Wasp_Resting_on_Leaf_Branch_in_Natural_Light-D8Ee2DZS.webp",
+        alt: "Hornets Wasp pest control in Dubai",
         headline: "About the Hornets Wasp",
         paragraphs: [
           "Hornets are among the more hostile wasps in Dubai. Larger than yellow jackets or paper wasps, they have a powerful sting and may fiercely defend their colony when disturbed. Their nests can grow rapidly and often go unnoticed until the threat becomes serious. Some build large aerial hives, while others form underground nests.",
@@ -3395,6 +3492,7 @@ export const pestTreatments: ServiceDetail[] = [
         name: "ARABIAN PAPER WASP",
         image:
           "/pests/wasps/Arabian_Paper_Wasp_Displaying_Bright_Yellow_Body-Dm8oR56E.webp",
+        alt: "Arabian Paper Wasp pest control in Dubai",
         headline: "About the Arabian Paper Wasp",
         paragraphs: [
           "The Arabian paper wasp is a slender-bodied stinging insect commonly found across Dubai and surrounding desert regions. Identified by its long legs and yellow-black stripes, it builds umbrella-shaped nests beneath building roofs, tree branches, and protected corners. While not as aggressive as hornets, Arabian paper wasps will defend their nest if disturbed, especially during warmer months.",
@@ -3450,6 +3548,7 @@ export const pestTreatments: ServiceDetail[] = [
   {
     title: "FUMIGATION (Treatment)",
     image: "/pests/fumigation/fumigation.webp",
+    alt: "Fumigation service in Dubai, professional treatment of an enclosed space",
     paragraphs: [
       "Fumigation fully penetrates furniture, walls, and enclosed spaces to eradicate concealed pests such as termites, beetles, and others in closed environments.",
     ],
@@ -3506,6 +3605,14 @@ export const pestTreatments: ServiceDetail[] = [
 export const serviceOptions: ServiceDetail[] = [
   {
     title: "Residential & Commercial Pest Control",
+    image: "/pests/professional-pest-control-dubai-team.webp",
+    alt:
+      "Professional pest control team in Dubai carrying green sprayers indoors",
+    detailImage: "/services/residential-pest-control-dubai-living-room.webp",
+    detailAlt:
+      "Residential pest control in Dubai, two technicians spraying a living room",
+    listingBlurb:
+      "We provide reliable pest control solutions for homes and businesses, helping protect your spaces from unwanted pests and infestations.",
     paragraphs: [
       "When it comes to the various pests that have to be controlled at homes, Accurate Pest Control Services LLC provides comprehensive services in terms of residential pest control across UAE to cater to the varied needs of homeowners. We apply approved pesticides by the Municipality and Ministry of Climate Change & Environment only, and guarantee your safety, health, and peace of mind with our licensed professionals.",
       "At home or your business, we resolve any pest problem with accuracy, including bed bugs, cockroaches, ants and rodents, flies, spiders or others. Our service plans are also flexible and all of them include a one-time treatment, an annual contract with free call-back service. We are safety-first-minded in residential pest control near me. We inspect, diagnose, track and treat your premises at minimal use of chemicals. In case you are looking for a solution with real results, we are your better bet.",
@@ -3573,6 +3680,14 @@ export const serviceOptions: ServiceDetail[] = [
   },
   {
     title: "General Pest Control",
+    image: "/pests/cockroach-control-dubai-sofa-inspection.webp",
+    alt:
+      "Cockroach control in Dubai, inspection of a grey sofa with torch light",
+    detailImage: "/services/general-pest-control-dubai-garden.webp",
+    detailAlt:
+      "General pest control in Dubai, technician spraying a garden tree",
+    listingBlurb:
+      "Our general pest control treatments target common pests and help maintain clean, safe, and comfortable indoor environments.",
     paragraphs: [
       "It could be your house, apartment, place of work, or warehouse, and pests never care. Our experts are familiar with all of it: everyday insects as well as more complex infestations. We base your property on a thorough examination of your property before beginning anything. This is to understand what kind of pest is involved, the scope of the infestation and its root cause. It may include cockroaches hiding behind your kitchen cabinets, ants nesting in your walls; in all situations, our assessments are thorough and are vital in the effective treatment process.",
       "We are a proud organization to provide the best services within UAE in pest control. The kind of pesticides used by our team is municipality-approved and is safe to both families and pets, but is effective in making sure the pests are completely eradicated. Protecting for the long term will begin with working and professional care.",
@@ -3613,34 +3728,42 @@ export const serviceOptions: ServiceDetail[] = [
     ],
     faqs: [
       {
-        question: "What does general pest control cover?",
+        question: "What is included in general pest control?",
         answer:
-          "General pest control covers common household and workplace pests such as cockroaches, ants, and other everyday infestations found in homes, apartments, offices, and warehouses.",
+          "General pest control includes inspection, targeted treatment, and preventive recommendations for common pests.",
       },
       {
-        question: "Is general pest control safe for families and pets?",
+        question: "Which common pests can be treated?",
         answer:
-          "Yes. Our team uses municipality-approved products and methods that are designed to be effective against pests while remaining suitable for family and pet environments when used as directed.",
+          "Our treatments target common pests such as ants, cockroaches, spiders, flies, and other household pests.",
       },
       {
-        question: "Do you inspect the property before treatment?",
+        question: "How long does a general pest control treatment take?",
         answer:
-          "Yes. We begin with a thorough site assessment to identify the pest type, infestation level, and root cause so the treatment plan matches your property.",
+          "Treatment duration depends on the property size, pest type, and infestation level.",
       },
       {
-        question: "Will I receive a report after the service?",
+        question: "How often should general pest control be performed?",
         answer:
-          "Yes. Our general pest control service includes a professional inspection with clear documentation of findings and recommended next steps.",
+          "Treatment frequency depends on your property's condition, pest activity, and prevention requirements.",
       },
       {
-        question: "Can the service be customized for tenants or property managers?",
+        question: "How do I prepare my property before treatment?",
         answer:
-          "Absolutely. Whether you are a tenant, homeowner, or property manager, we tailor treatments, follow-ups, and prevention advice to your specific needs.",
+          "Our team will provide suitable preparation instructions based on the treatment method and affected areas.",
       },
     ],
   },
   {
     title: "Emergency Pest Control",
+    image: "/pests/pest-control-dubai-kitchen-handshake.webp",
+    alt:
+      "Trusted pest control in Dubai, technician shaking hands with a customer",
+    detailImage: "/services/emergency-pest-control-dubai-office.webp",
+    detailAlt:
+      "Emergency pest control in Dubai, technician spraying inside an office",
+    listingBlurb:
+      "Our emergency pest control services address urgent infestations with prompt professional attention to restore a safe environment.",
     paragraphs: [
       "Accurate Pest Control Services LLC is a comparatively quick professional pest control company providing professional emergency pest control services in the areas of UAE in the region of MENA. Be it a crisis at home or a rush at the business, we would get the situation tackled within 24 hours of business days a week and solve the issue with utmost care. The pesticides we use are not those that the Dubai Municipality does not approve of, hence we are always safely within the standards required.",
       "When you need emergency pest control near me, we answer swiftly with inspections and treatments carried out diligently and carefully. Our cockroach, bed bug, ants, rodent and fly management services use environmentally friendly approaches.",
@@ -3681,34 +3804,42 @@ export const serviceOptions: ServiceDetail[] = [
     ],
     faqs: [
       {
-        question: "How fast can you respond to an emergency pest issue?",
+        question: "When should I request emergency pest control?",
         answer:
-          "We provide rapid emergency pest control support across the UAE and aim to handle urgent residential and commercial cases quickly, including same-day response within business hours whenever possible.",
+          "You should request emergency assistance when an infestation requires urgent professional attention.",
       },
       {
-        question: "Which pests are covered under emergency pest control?",
+        question: "What types of pest emergencies do you handle?",
         answer:
-          "Emergency services commonly cover urgent cockroach, bed bug, ant, rodent, and fly problems that need immediate inspection and treatment.",
+          "We help address urgent infestations involving rodents, cockroaches, wasps, and other unwanted pests.",
       },
       {
-        question: "Are emergency treatments municipality approved?",
+        question: "Do you provide emergency pest control for businesses?",
         answer:
-          "Yes. Our technicians use Dubai Municipality–approved pesticides and follow UAE municipal standards for safe, certified emergency pest control.",
+          "Yes, we provide emergency pest control solutions for commercial properties and workplaces.",
       },
       {
-        question: "Do you offer emergency service for both homes and businesses?",
+        question: "What should I do before the team arrives?",
         answer:
-          "Yes. We provide on-the-spot emergency treatments for residential and commercial properties, plus optional yearly contracts for ongoing protection.",
+          "Avoid disturbing the affected area and follow any safety instructions provided by our team.",
       },
       {
-        question: "What happens after the emergency visit?",
+        question: "Can emergency treatment prevent future infestations?",
         answer:
-          "After treatment, we provide service documentation, free callback support where applicable, and guidance to help reduce the chance of pests returning.",
+          "Professional treatment combined with preventive measures can help reduce the risk of recurring pest problems.",
       },
     ],
   },
   {
     title: "Specialized in Pest Extermination",
+    image: "/pests/pest-control-spraying-dubai-window.webp",
+    alt:
+      "Indoor pest control in Dubai, technician spraying around a window frame",
+    detailImage: "/services/pest-extermination-dubai-sofa-inspection.webp",
+    detailAlt:
+      "Pest extermination in Dubai, torch inspection under a sofa cushion",
+    listingBlurb:
+      "We offer targeted extermination solutions for difficult pest infestations, using suitable treatments to protect your property effectively.",
     paragraphs: [
       "In the aspect of removal of hard-to-reach pests, Accurate Pest Control Services LLC provides very focused services of exterminator services in highly risky areas. Some of the settings where we know that there is a specialised treatment that has to be conciliated with knowledge, precision and confidentiality include restaurants, warehouses and clinics.",
       "Our accredited pest removers are engaged in high-level pest elimination in UAE. We operate pest-free within such sensitive areas as well as achieve municipal compliance through safe removal of the pests using industry-accepted tools and treatments.",
@@ -3752,36 +3883,43 @@ export const serviceOptions: ServiceDetail[] = [
     ],
     faqs: [
       {
-        question: "What is specialized pest extermination used for?",
+        question: "What is specialized pest extermination?",
         answer:
-          "Specialized extermination focuses on hard-to-reach or high-risk infestations in sensitive locations such as restaurants, warehouses, clinics, offices, and villas.",
+          "It involves targeted pest control treatments designed to address specific and difficult infestations.",
       },
       {
-        question: "Which pests can specialized treatments remove?",
+        question: "Which pests require specialized extermination?",
         answer:
-          "Our specialized services cover challenging infestations including bed bugs, cockroaches, rodents, ants, and other pests that need precise, targeted removal.",
+          "Certain infestations involving termites, bed bugs, rodents, and other challenging pests may require specialized treatments.",
       },
       {
-        question: "Is specialized extermination suitable for commercial sites?",
+        question: "How do you determine the right treatment method?",
         answer:
-          "Yes. We customize treatment plans for commercial environments and follow municipal compliance requirements while keeping disruption to operations as low as possible.",
+          "Our team assesses the pest type, infestation level, and affected areas before recommending a suitable solution.",
       },
       {
-        question: "Do you handle severe infestations?",
+        question: "Is specialized extermination suitable for commercial properties?",
         answer:
-          "Yes. Our certified team is equipped for heavy infestations and uses approved tools and methods tailored to the pest type, infestation level, and building layout.",
+          "Yes, treatments can be customized for residential, commercial, and industrial environments.",
       },
       {
-        question: "Will I get reporting after specialized treatment?",
+        question: "Does specialized extermination help prevent reinfestation?",
         answer:
-          "Yes. We provide detailed reporting and follow-up customer care so you can track results and maintain long-term pest-free conditions.",
+          "Targeted treatments and preventive recommendations can help reduce the chances of pests returning.",
       },
     ],
   },
   {
     title: "Fumigation Services",
     alternateLayout: true,
-    image: "/Fumigants.svg",
+    image: "/pests/mosquito-fogging-dubai-outdoor.webp",
+    alt:
+      "Outdoor mosquito control fogging in Dubai, worker spraying smoke by stone wall",
+    detailImage: "/services/fumigation-service-dubai-outdoor.webp",
+    detailAlt:
+      "Fumigation service in Dubai, worker fogging along an outdoor fence",
+    listingBlurb:
+      "Our professional fumigation services help eliminate targeted pests in enclosed spaces while following essential safety procedures.",
     introTitle: "Introduction",
     paragraphs: [
       "Fumigation is considered to be one of the most reliable methods in terms of pest control, especially at times when the regular treatment measures fail to deliver any long-term and significant results. Professional fumigation services in the UAE are designed to eliminate a wide range of pests, including termites, bed bugs and cockroaches. The method is effective in invading locations in cracks where furniture is located, storage facilities and others in which pests can occupy in order to eliminate them at every point of their life cycle. Well-trained technicians apply sophisticated fumigants and implement safety protocols, and therefore, treatment applies to warehouses, food facilities, offices, and homes. Families and businesses also trust our fumigation services in Dubai, Sharjah, and Ajman to maintain hygienic, pest-free environments with long-term protection.",
@@ -3839,29 +3977,29 @@ export const serviceOptions: ServiceDetail[] = [
     ],
     faqs: [
       {
-        question: "When is fumigation recommended?",
+        question: "What is fumigation?",
         answer:
-          "Fumigation is recommended for deep or hidden infestations—such as termites, cockroaches, bed bugs, or stored-product pests—where standard surface treatments may not reach every nesting area.",
+          "Fumigation is a specialized pest control method that uses fumigants to manage targeted pests in enclosed spaces.",
       },
       {
-        question: "Do you fumigate homes as well as commercial spaces?",
+        question: "When is fumigation required?",
         answer:
-          "Yes. We offer structural fumigation packages for villas, apartments, and townhouses, as well as tailored plans for restaurants, offices, warehouses, and storage facilities.",
+          "It may be recommended when certain infestations require specialized treatment beyond conventional pest control methods.",
       },
       {
-        question: "Is fumigation aligned with Dubai Municipality requirements?",
+        question: "Is fumigation suitable for warehouses and shipping containers?",
         answer:
-          "Yes. Our fumigation procedures use approved chemicals and specialized equipment, planned around Dubai Municipality standards to protect health and property.",
+          "Yes, fumigation may be suitable for certain warehouses, storage facilities, and shipping containers following an assessment.",
       },
       {
-        question: "What happens after fumigation is completed?",
+        question: "Do people need to leave the property during fumigation?",
         answer:
-          "After treatment we support ventilation, carry out a post-service inspection, and share practical prevention tips to help stop reinfestation.",
+          "Yes, occupants must follow the required evacuation and safety instructions throughout the treatment process.",
       },
       {
-        question: "Can fumigation be arranged as a one-time job or annual plan?",
+        question: "When can I re-enter the treated area?",
         answer:
-          "Yes. Accurate Pest Control offers both one-off fumigation services and ongoing yearly contracts based on your property’s needs.",
+          "Re-entry is permitted only after the required ventilation, monitoring, and safety clearance procedures are completed.",
       },
     ],
   },

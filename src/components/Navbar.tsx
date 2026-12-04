@@ -9,8 +9,7 @@ import { resolvePestSlug, resolveServiceSlug } from "@/data/pest-services";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Pests", href: "/pests" },
-  { label: "Service", href: "/services" },
+  { label: "Pests & Services", href: "/pests" },
   { label: "Sectors", href: "/sectors" },
   { label: "About Us", href: "/About" },
   { label: "Clients", href: "/clients" },
@@ -34,15 +33,15 @@ function activeHrefFromPath(pathname: string) {
   if (path === "/") return "/";
 
   const slug = path.replace(/^\/+|\/+$/g, "");
-  if (path === "/pests" || path.startsWith("/pests/") || resolvePestSlug(slug)) {
-    return "/pests";
-  }
   if (
+    path === "/pests" ||
+    path.startsWith("/pests/") ||
     path === "/services" ||
     path.startsWith("/services/") ||
+    resolvePestSlug(slug) ||
     resolveServiceSlug(slug)
   ) {
-    return "/services";
+    return "/pests";
   }
   if (path.startsWith("/sectors")) return "/sectors";
   if (path.toLowerCase().startsWith("/about")) return "/About";
@@ -146,7 +145,11 @@ export default function Navbar() {
       <Link href="/" className="shrink-0">
         <Image
           src="/logo1.png"
-          alt="Accurate Pest Control"
+          alt={
+            useLightLogo
+              ? "Certified logo of Accurate Pest Control Services LLC in Dubai, highlighting trusted pest control solutions and brand reliability"
+              : "Official logo of Accurate Pest Control Services LLC in Dubai showcasing reliable pest control solutions and brand trust."
+          }
           width={139}
           height={70}
           className={`h-[70px] w-[139px] object-contain max-sm:h-[52px] max-sm:w-[92px] max-[360px]:h-[44px] max-[360px]:w-[80px] ${

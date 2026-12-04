@@ -1,14 +1,15 @@
 import { Suspense } from "react";
-import HomeAnimations from "@/components/HomeAnimations";
+import HomeAnimations, { HomeMotion } from "@/components/HomeAnimations";
 import SectorsDirectory from "@/components/SectorsDirectory";
 import SectorsHero from "@/components/SectorsHero";
 
 export default function SectorsScreen() {
   return (
-    <HomeAnimations>
-      <SectorsHero />
+    <HomeAnimations deferMotion>
       <Suspense fallback={null}>
+        <SectorsHero />
         <SectorsDirectory />
+        <HomeMotion />
       </Suspense>
     </HomeAnimations>
   );

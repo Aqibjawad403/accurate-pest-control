@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
@@ -8,10 +15,44 @@ import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-export default function HomeAnimations({ children }: { children: ReactNode }) {
+const HomeScopeContext =
+  createContext<RefObject<HTMLElement | null> | null>(null);
+
+/**
+ * Animation shell. Pass `deferMotion` when GSAP must start inside a Suspense
+ * boundary (e.g. pages with useSearchParams) so inline styles aren't applied
+ * before those nodes hydrate — see HomeMotion.
+ */
+export default function HomeAnimations({
+  children,
+  deferMotion = false,
+}: {
+  children: ReactNode;
+  deferMotion?: boolean;
+}) {
   const mainRef = useRef<HTMLElement>(null);
 
+  return (
+    <HomeScopeContext.Provider value={mainRef}>
+      <main ref={mainRef} className="flex flex-1 flex-col">
+        {children}
+        {!deferMotion ? <HomeMotion /> : null}
+      </main>
+    </HomeScopeContext.Provider>
+  );
+}
+
+/**
+ * Mount inside the same Suspense boundary as useSearchParams consumers
+ * (e.g. SectorsDirectory) so GSAP does not rewrite SSR markup pre-hydration.
+ */
+export function HomeMotion() {
+  const scopeRef = useContext(HomeScopeContext);
+
   useEffect(() => {
+    const scope = scopeRef?.current;
+    if (!scope) return;
+
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -31,11 +72,7 @@ export default function HomeAnimations({ children }: { children: ReactNode }) {
     gsap.ticker.add(tickerCb);
     gsap.ticker.lagSmoothing(0);
 
-    // Defer until after hydration so GSAP inline styles don't mismatch SSR HTML
-    // (especially Suspense children like SectorsDirectory / useSearchParams).
-    let ctx: gsap.Context | undefined;
-    const initId = requestAnimationFrame(() => {
-      ctx = gsap.context(() => {
+    const ctx = gsap.context(() => {
       requestAnimationFrame(() => ScrollTrigger.refresh());
 
       /* Bugfree-style SplitText heading animation (style-3) */
@@ -115,21 +152,20 @@ export default function HomeAnimations({ children }: { children: ReactNode }) {
       };
 
       /* Hero entrance — title handled by SplitText above */
-      if (mainRef.current?.querySelector("[data-gsap-hero='shell']")) {
-        const root = mainRef.current;
-        const heroShell = root.querySelector<HTMLElement>(
+      if (scope.querySelector("[data-gsap-hero='shell']")) {
+        const heroShell = scope.querySelector<HTMLElement>(
           "[data-gsap-hero='shell']",
         );
-        const heroNav = root.querySelector<HTMLElement>(
+        const heroNav = scope.querySelector<HTMLElement>(
           "[data-gsap-hero='nav']",
         );
-        const heroBadge = root.querySelector<HTMLElement>(
+        const heroBadge = scope.querySelector<HTMLElement>(
           "[data-gsap-hero='badge']",
         );
-        const heroCopy = root.querySelector<HTMLElement>(
+        const heroCopy = scope.querySelector<HTMLElement>(
           "[data-gsap-hero='copy']",
         );
-        const heroButton = root.querySelector<HTMLElement>(
+        const heroButton = scope.querySelector<HTMLElement>(
           "[data-gsap-hero='button']",
         );
 
@@ -374,6 +410,88 @@ export default function HomeAnimations({ children }: { children: ReactNode }) {
                   });
                 });
             }
+          } else if (name === "how-it-works") {
+            const howTl = gsap.timeline({
+              scrollTrigger: {
+                trigger: section,
+                start: "top 78%",
+                once: true,
+              },
+            });
+            const howCards = gsap.utils.toArray<HTMLElement>(
+              section.querySelectorAll("[data-gsap-card]"),
+            );
+            const howNumbers = gsap.utils.toArray<HTMLElement>(
+              section.querySelectorAll("[data-gsap-step-number]"),
+            );
+
+            tlFromIf(howTl, section.querySelector("[data-gsap-badge]"), {
+              y: 20,
+              opacity: 0,
+              scale: 0.9,
+              duration: 0.5,
+              ease: "back.out(1.6)",
+            });
+            tlFromIf(
+              howTl,
+              section.querySelector("[data-gsap-copy]"),
+              { y: 28, opacity: 0, duration: 0.65, ease: "power3.out" },
+              "-=0.2",
+            );
+            if (howCards.length) {
+              howTl.from(
+                howCards,
+                {
+                  y: 60,
+                  opacity: 0,
+                  scale: 0.94,
+                  filter: "blur(8px)",
+                  duration: 0.85,
+                  ease: "power3.out",
+                  stagger: 0.16,
+                  clearProps: "transform,filter",
+                },
+                "-=0.25",
+              );
+            }
+            if (howNumbers.length) {
+              howTl.from(
+                howNumbers,
+                {
+                  scale: 0,
+                  opacity: 0,
+                  duration: 0.45,
+                  ease: "back.out(1.8)",
+                  stagger: 0.12,
+                  clearProps: "transform",
+                },
+                "-=0.55",
+              );
+            }
+            tlFromIf(
+              howTl,
+              section.querySelector("[data-gsap-cta]"),
+              {
+                y: 48,
+                opacity: 0,
+                duration: 0.75,
+                ease: "power3.out",
+                clearProps: "transform",
+              },
+              "-=0.15",
+            );
+            tlFromIf(
+              howTl,
+              section.querySelector("[data-gsap-action]"),
+              {
+                scale: 0.86,
+                opacity: 0,
+                duration: 0.5,
+                ease: "back.out(1.5)",
+                clearProps: "transform,opacity",
+              },
+              "-=0.35",
+            );
           } else if (name === "team") {
             const teamCards = gsap.utils.toArray<HTMLElement>(
               section.querySelectorAll("[data-gsap-card]"),
@@ -567,20 +685,14 @@ export default function HomeAnimations({ children }: { children: ReactNode }) {
             });
           }
         });
-      }, mainRef);
-    });
+    }, scope);
 
     return () => {
-      cancelAnimationFrame(initId);
       gsap.ticker.remove(tickerCb);
       lenis.destroy();
-      ctx?.revert();
+      ctx.revert();
     };
-  }, []);
+  }, [scopeRef]);
 
-  return (
-    <main ref={mainRef} className="flex flex-1 flex-col">
-      {children}
-    </main>
-  );
+  return null;
 }

@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowDot } from "@/components/ArrowButton";
 import AboutUs from "@/components/AboutUs";
-import BannerMedia, { bannerImages } from "@/components/BannerMedia";
 import Certifications from "@/components/Certifications";
 import ClientLogoStrip from "@/components/ClientLogoStrip";
 import ContactSection from "@/components/ContactSection";
+import HomeHeroVideo from "@/components/HomeHeroVideo";
+import HowItWorks from "@/components/HowItWorks";
 import OurTeam from "@/components/OurTeam";
-import Services from "@/components/Services";
+import Services, { HOME_PEST_CARD_MEDIA } from "@/components/Services";
 import Testimonials from "@/components/Testimonials";
 import HomeAnimations from "@/components/HomeAnimations";
 
@@ -21,12 +22,7 @@ export default function Home() {
           className="relative h-[min(720px,78vh)] min-h-[620px] w-full overflow-visible rounded-[28px] bg-[#005F13] opacity-100 max-sm:h-auto max-sm:min-h-[560px] max-sm:pb-8 sm:h-[800px] sm:rounded-[40px]"
           data-gsap-hero="shell"
         >
-          <BannerMedia
-            src={bannerImages.home}
-            alt="Professional pest control technician treating a residential property"
-            priority
-            overlayOpacity={68}
-          />
+          <HomeHeroVideo overlayOpacity={68} />
           <div className="absolute right-16 bottom-12 left-16 z-10 flex flex-col gap-4 max-sm:right-5 max-sm:bottom-6 max-sm:left-5">
             <div
               className="flex min-h-[38px] w-[370px] items-center justify-center gap-2.5 rounded-[30px] border-[0.5px] border-white bg-[#FFFFFF40] px-[18px] py-[9px] opacity-100 max-sm:w-fit max-sm:max-w-full"
@@ -79,8 +75,10 @@ export default function Home() {
           background="white"
           overlapCards
           overlapStyle="dividers"
+          imageOverrides={HOME_PEST_CARD_MEDIA}
         />
       </div>
+      <div data-gsap-section="how-it-works"><HowItWorks /></div>
       <div data-gsap-section="team"><OurTeam /></div>
       <div data-gsap-section="testimonials"><Testimonials /></div>
       <div data-gsap-section="logos"><ClientLogoStrip /></div>

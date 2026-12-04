@@ -4,39 +4,61 @@ import Image from "next/image";
 import styles from "./ClientLogoStrip.module.css";
 
 const clientLogos = [
-  { file: "Adventureland Logo.svg", alt: "Adventureland" },
-  { file: "Al Naboodah.svg", alt: "Al Naboodah" },
-  { file: "Alansari 1.svg", alt: "Al Ansari" },
-  { file: "Alpha Nero.svg", alt: "Alpha Nero" },
-  { file: "Arenco Real Estate.svg", alt: "Arenco Real Estate" },
-  { file: "Aster DM.svg", alt: "Aster DM" },
-  { file: "Bunnys.svg", alt: "Bunny's" },
-  { file: "Cedar School.svg", alt: "Cedar School" },
-  { file: "Classic Family Restaurant.svg", alt: "Classic Family Restaurant" },
-  { file: "copper kettle 2.svg", alt: "Copper Kettle" },
-  { file: "Daal Chawal.svg", alt: "Daal Chawal" },
-  { file: "Darb Al Saada School 1.svg", alt: "Darb Al Saada School" },
-  { file: "Derma Laser Clinic.svg", alt: "Derma Laser Clinic" },
-  { file: "Emssa Contracting.svg", alt: "Emssa Contracting" },
-  { file: "FAKHRUDDIN REAL ESTATE.svg", alt: "Fakhruddin Real Estate" },
-  { file: "Gan Bei.svg", alt: "Gan Bei" },
-  { file: "GGFT.svg", alt: "GGFT" },
-  { file: "GRM.svg", alt: "GRM" },
-  { file: "Headstart.svg", alt: "Headstart" },
-  { file: "JAMS.svg", alt: "JAMS" },
-  { file: "Jungle Veterinary.svg", alt: "Jungle Veterinary" },
-  { file: "Kishmish.svg", alt: "Kishmish" },
-  { file: "LUXE GRAND.svg", alt: "Luxe Grand" },
-  { file: "Mahboubi Poly Dental Clinic.svg", alt: "Mahboubi Poly Dental Clinic" },
-  { file: "Nissan-Brand-Logo-RGB-B-w R.svg", alt: "Nissan" },
-  { file: "Samayahotel.svg", alt: "Samaya Hotel" },
-  { file: "Sharjah Amercian School.svg", alt: "Sharjah American School" },
-  { file: "The City School.svg", alt: "The City School" },
-  { file: "Tiger Properties.svg", alt: "Tiger Properties" },
-  { file: "Time Hotel.svg", alt: "Time Hotel" },
+  {
+    file: "department-of-health-abu-dhabi-approved-pest-control-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from Department of Health Abu Dhabi",
+  },
+  {
+    file: "dubai-municipality-approved-pest-control-company-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from Dubai Municipality",
+  },
+  {
+    file: "abu-dhabi-public-health-centre-approved-pest-control-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from Abu Dhabi Public Health Centre",
+  },
+  {
+    file: "dubai-municipality-checked-pest-control-company-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from Dubai Municipality Checked",
+  },
+  {
+    file: "ajman-municipality-and-planning-department-approved-pest-control-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from Ajman Municipality and Planning Department",
+  },
+  {
+    file: "iso-9001-2015-certified-pest-control-company-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from ISO 9001 2015 Certified Company",
+  },
+  {
+    file: "ministry-of-climate-change-and-environment-uae-pest-control-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from Ministry of Climate Change and Environment",
+  },
+  {
+    file: "ras-al-khaimah-municipality-approved-pest-control-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from Ras Al Khaimah Municipality",
+  },
+  {
+    file: "sharjah-city-municipality-approved-pest-control-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from Sharjah City Municipality",
+  },
+  {
+    file: "ukas-management-systems-accreditation-pest-control-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from UKAS Management Systems",
+  },
+  {
+    file: "umm-al-quwain-municipality-approved-pest-control-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from Umm Al Quwain Municipality",
+  },
+  {
+    file: "urs-certified-management-systems-pest-control-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from URS Certified Management Systems",
+  },
+  {
+    file: "urs-iso-9001-united-registrar-of-systems-pest-control-dubai.webp",
+    alt: "Accurate Pest Control Services LLC in Dubai approved from URS ISO 9001 United Registrar of Systems",
+  },
 ].map((logo) => ({
   ...logo,
-  src: `/client%20logos/${encodeURIComponent(logo.file)}`,
+  src: `/home/${logo.file}`,
 }));
 
 function LogoTrack({ ariaHidden = false }: { ariaHidden?: boolean }) {
@@ -63,7 +85,7 @@ function LogoTrack({ ariaHidden = false }: { ariaHidden?: boolean }) {
 
 export default function ClientLogoStrip() {
   return (
-    <section className={styles.section} aria-label="Our clients" data-gsap-logos>
+    <section className={styles.section} aria-label="Our approvals" data-gsap-logos>
       <hr className={styles.divider} />
       <div className={styles.viewport}>
         <div className={styles.marquee}>

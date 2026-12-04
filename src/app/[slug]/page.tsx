@@ -1,9 +1,5 @@
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import LegacySectorRedirect from "@/components/LegacySectorRedirect";
-import ServicesAnimations from "@/components/ServicesAnimations";
-import ServicesDirectory from "@/components/ServicesDirectory";
-import ServicesHero from "@/components/ServicesHero";
 import {
   getAllPestPageSlugs,
   resolvePestSlug,
@@ -39,16 +35,11 @@ export default async function PestSlugPage({
   if ((LEGACY_SECTOR_SLUGS as readonly string[]).includes(slug)) {
     return <LegacySectorRedirect />;
   }
-  if (!resolvePestSlug(slug) && !resolveServiceSlug(slug)) {
+  const serviceMatch = resolveServiceSlug(slug);
+  if (!serviceMatch && !resolvePestSlug(slug)) {
     notFound();
   }
 
-  return (
-    <ServicesAnimations>
-      <Suspense fallback={null}>
-        <ServicesHero />
-        <ServicesDirectory />
-      </Suspense>
-    </ServicesAnimations>
-  );
+  // UI lives in the shared [slug] layout so sidebar navigations stay mounted.
+  return null;
 }

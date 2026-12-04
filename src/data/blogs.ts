@@ -30,7 +30,7 @@ export type BlogPost = {
   date: string;
   category: string;
   image: string;
-  imageAlt: string;
+  alt: string;
   intro: string;
   featuredImage: string;
   toc: { id: string; title: string; sub?: { id: string; label: string }[] }[];

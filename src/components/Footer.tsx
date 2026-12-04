@@ -5,8 +5,7 @@ import styles from "./Footer.module.css";
 
 const companyLinks = [
   { label: "Home", href: "/" },
-  { label: "Pests", href: "/pests" },
-  { label: "Services", href: "/services" },
+  { label: "Pests & Services", href: "/pests" },
   { label: "Sectors", href: "/sectors" },
   { label: "About Us", href: "/About" },
   { label: "Documents", href: "/documents" },
@@ -169,7 +168,7 @@ export default function Footer() {
           <div className={styles.brandColumn}>
             <Image
               src="/logo1.png"
-              alt="Accurate Pest Control Services LLC"
+              alt="Official logo of Accurate Pest Control Services LLC in Dubai showcasing reliable pest control solutions and brand trust."
               width={238}
               height={120}
               className={styles.logo}

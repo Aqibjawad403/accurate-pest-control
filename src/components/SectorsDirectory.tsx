@@ -195,7 +195,7 @@ export default function SectorsDirectory() {
           <div className="relative aspect-[2/1] w-full overflow-hidden rounded-[20px] bg-[#D9D9D9]">
             <Image
               src={activeSector.image}
-              alt={`${activeSector.title} pest control`}
+              alt={activeSector.alt}
               fill
               sizes="(max-width: 768px) 100vw, 60vw"
               className="object-cover object-center"

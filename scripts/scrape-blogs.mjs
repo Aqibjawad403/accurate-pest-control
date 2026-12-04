@@ -640,7 +640,7 @@ async function main() {
       date: item.date,
       category: item.category,
       image: `/blogs/${item.image}`,
-      imageAlt: item.alt,
+      alt: item.alt,
       intro,
       featuredImage: `/blogs/${item.image}`,
       toc: sectionsToToc(sections || []),
