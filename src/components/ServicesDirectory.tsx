@@ -263,22 +263,6 @@ function PestDetailContent({
 
   return (
     <article ref={detailRef} className="w-full max-w-[760px]">
-      {item.image ? (
-        <div
-          className="relative mb-8 aspect-[16/9] w-full overflow-hidden rounded-[20px] bg-[#E0E0E0] max-sm:aspect-[4/3]"
-          data-gsap-reveal
-        >
-          <Image
-            src={item.image}
-            alt={item.alt || getPestDisplayName(item.title)}
-            fill
-            sizes="(max-width: 768px) 100vw, 760px"
-            className="object-cover"
-            priority
-          />
-        </div>
-      ) : null}
-
       <h2 className="text-[40px] leading-[1.15] font-bold text-[#111111] max-sm:text-[28px]">
         {headline}
       </h2>

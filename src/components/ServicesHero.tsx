@@ -35,20 +35,20 @@ export default function ServicesHero() {
   const pestTitle = pest ? getPestDisplayName(pest.title) : null;
   const serviceTitle = service?.title ?? null;
   const bannerTitle = typeTitle ?? pestTitle ?? serviceTitle ?? "Services";
+  // Pest main pages use the generic services banner (no pest photos).
+  // Subtype pages still use type hero/image; service pages keep their media.
   const bannerImage =
     activeType?.heroImage ||
     activeType?.image ||
-    pest?.heroImage ||
-    pest?.image ||
+    (pest && !activeType
+      ? bannerImages.services
+      : null) ||
     service?.heroImage ||
     service?.image ||
     bannerImages.services;
   const bannerAlt =
     (activeType?.heroImage || activeType?.image
       ? activeType.heroAlt || activeType.alt || typeTitle
-      : null) ||
-    ((pest?.heroImage || pest?.image) && !activeType
-      ? pest.heroAlt || pest.alt
       : null) ||
     ((service?.heroImage || service?.image) && !pest
       ? service.heroAlt || service.alt

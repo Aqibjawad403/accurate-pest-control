@@ -333,11 +333,6 @@ export function getPestTypeParagraphs(
 export const pestTreatments: ServiceDetail[] = [
   {
     title: "ANTS (Treatment)",
-    image: "/pests/ants/ant.webp",
-    alt: "Ant control in Dubai, close-up of an ant on a textured surface",
-    heroImage: "/pests/ants/ants-treatment-dubai-hero.webp",
-    heroAlt:
-      "A red ant colony with white larvae on wood in Dubai, shown by Accurate Pest Control Services LLC",
     paragraphs: [
       "Ant pest control successfully destroys hidden nests, gets rid of active colonies, and makes sure ants don't come back to infest your house or place of business.",
     ],

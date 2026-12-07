@@ -1,14 +1,6 @@
 {
   "cockroaches": [
     {
-      "source": "/assets/Professional_Cockroach_Exterminator_Treating_Infested_Area-DuRsDWTd.webp",
-      "local": "/pests/cockroaches/Professional_Cockroach_Exterminator_Treating_Infested_Area-DuRsDWTd.webp"
-    },
-    {
-      "source": "/assets/Cockroaches_in_Dubai_Contaminating_Food_on_Table-BzJf_6gs.webp",
-      "local": "/pests/cockroaches/Cockroaches_in_Dubai_Contaminating_Food_on_Table-BzJf_6gs.webp"
-    },
-    {
       "source": "/assets/A_Close-Up_Image_of_a_German_Cockroach_on_Leaf-CbbxhcCv.webp",
       "local": "/pests/cockroaches/A_Close-Up_Image_of_a_German_Cockroach_on_Leaf-CbbxhcCv.webp"
     },
@@ -23,29 +15,9 @@
     {
       "source": "/assets/Oriental_Cockroach_Crawling_on_Damp_Surface-3y66mqtN.webp",
       "local": "/pests/cockroaches/Oriental_Cockroach_Crawling_on_Damp_Surface-3y66mqtN.webp"
-    },
-    {
-      "source": "/Pests/Cockroch/Group_of_Cockroaches_on_White_Surface_Close-Up.webp",
-      "local": "/pests/cockroaches/Group_of_Cockroaches_on_White_Surface_Close-Up.webp"
-    },
-    {
-      "source": "/heroes/routes/cockroch.webp",
-      "local": "/pests/cockroaches/cockroch.webp"
-    },
-    {
-      "source": "/heroes/routes/cockroach.webp",
-      "local": "/pests/cockroaches/cockroach.webp"
     }
   ],
   "flies": [
-    {
-      "source": "/assets/Group_of_Flies_Gathering_on_Indoor_Surface_Close-Up-D23Ydcjm.webp",
-      "local": "/pests/flies/Group_of_Flies_Gathering_on_Indoor_Surface_Close-Up-D23Ydcjm.webp"
-    },
-    {
-      "source": "/assets/Flies_Feeding_on_Sugary_Food_Surface_Indoors-DMFvTPLr.webp",
-      "local": "/pests/flies/Flies_Feeding_on_Sugary_Food_Surface_Indoors-DMFvTPLr.webp"
-    },
     {
       "source": "/assets/Close-Up_View_of_a_House_Fly_Resting_on_a_Leaf-DAZ2LLmD.webp",
       "local": "/pests/flies/Close-Up_View_of_a_House_Fly_Resting_on_a_Leaf-DAZ2LLmD.webp"
@@ -57,25 +29,9 @@
     {
       "source": "/assets/Fruit_Fly_Standing_on_Soft_Organic_Surface-DIicEmDv.webp",
       "local": "/pests/flies/Fruit_Fly_Standing_on_Soft_Organic_Surface-DIicEmDv.webp"
-    },
-    {
-      "source": "/Pests/Flies/Close-Up_View_of_Fly_on_Leaf_Surface_in_Nature.webp",
-      "local": "/pests/flies/Close-Up_View_of_Fly_on_Leaf_Surface_in_Nature.webp"
-    },
-    {
-      "source": "/heroes/routes/flies.webp",
-      "local": "/pests/flies/flies.webp"
     }
   ],
   "mosquitoes": [
-    {
-      "source": "/assets/Professional_Fogger_in_Dubai_Conducting_Outdoor_Fumigation-DGdALBBW.webp",
-      "local": "/pests/mosquitoes/Professional_Fogger_in_Dubai_Conducting_Outdoor_Fumigation-DGdALBBW.webp"
-    },
-    {
-      "source": "/assets/Mosquitoes_Biting_Hand_Causing_Irritation_and_Discomfort-CheHsKpc.webp",
-      "local": "/pests/mosquitoes/Mosquitoes_Biting_Hand_Causing_Irritation_and_Discomfort-CheHsKpc.webp"
-    },
     {
       "source": "/assets/Aedes_Mosquito_Feeding_on_Human_Skin_Surface-BKw65ZKU.webp",
       "local": "/pests/mosquitoes/Aedes_Mosquito_Feeding_on_Human_Skin_Surface-BKw65ZKU.webp"
@@ -87,10 +43,6 @@
     {
       "source": "/Pests/mosquito/Mosquitos_Flying_Around_Plants_in_Outdoor_Area.webp",
       "local": "/pests/mosquitoes/Mosquitos_Flying_Around_Plants_in_Outdoor_Area.webp"
-    },
-    {
-      "source": "/heroes/routes/mosquito.webp",
-      "local": "/pests/mosquitoes/mosquito.webp"
     }
   ],
   "spiders": [
@@ -105,21 +57,9 @@
     {
       "source": "/Pests/Spider/Spider_on_Web_in_Dark_Environment_Close_View.webp",
       "local": "/pests/spiders/Spider_on_Web_in_Dark_Environment_Close_View.webp"
-    },
-    {
-      "source": "/heroes/routes/spider.webp",
-      "local": "/pests/spiders/spider.webp"
     }
   ],
   "termites": [
-    {
-      "source": "/assets/Termite_Exterminator_Inspecting_Home_Furniture_in_Dubai-Dyk-uWQP.webp",
-      "local": "/pests/termites/Termite_Exterminator_Inspecting_Home_Furniture_in_Dubai-Dyk-uWQP.webp"
-    },
-    {
-      "source": "/assets/Termite_Damage_on_Wooden_Staircase_Inside_the_House-BWxVREfI.webp",
-      "local": "/pests/termites/Termite_Damage_on_Wooden_Staircase_Inside_the_House-BWxVREfI.webp"
-    },
     {
       "source": "/assets/Close-Up_View_of_Subterranean_Termite_on_Outdoor_Surface-MQ0u9Q5k.webp",
       "local": "/pests/termites/Close-Up_View_of_Subterranean_Termite_on_Outdoor_Surface-MQ0u9Q5k.webp"
@@ -135,25 +75,9 @@
     {
       "source": "/assets/Close-Up_View_of_Dampwood_Termite_on_Wood_Surface-C9AOd3Z1.webp",
       "local": "/pests/termites/Close-Up_View_of_Dampwood_Termite_on_Wood_Surface-C9AOd3Z1.webp"
-    },
-    {
-      "source": "/Pests/Termite/Subterranean_Termites_Infestation_on_Wood_Surface.webp",
-      "local": "/pests/termites/Subterranean_Termites_Infestation_on_Wood_Surface.webp"
-    },
-    {
-      "source": "/heroes/routes/termites.webp",
-      "local": "/pests/termites/termites.webp"
     }
   ],
   "venomous": [
-    {
-      "source": "/assets/Snake_Safely_Captured_Using_Professional_Pest_Control-Ch_750dd.webp",
-      "local": "/pests/venomous/Snake_Safely_Captured_Using_Professional_Pest_Control-Ch_750dd.webp"
-    },
-    {
-      "source": "/assets/Snake_Bite_Incident_on_Indoor_Wooden_Floor_Surface-CZVh3pSA.webp",
-      "local": "/pests/venomous/Snake_Bite_Incident_on_Indoor_Wooden_Floor_Surface-CZVh3pSA.webp"
-    },
     {
       "source": "/assets/Arabian_Cobra_Displaying_Hood_in_Natural_Habitat-DJel6wTG.webp",
       "local": "/pests/venomous/Arabian_Cobra_Displaying_Hood_in_Natural_Habitat-DJel6wTG.webp"
@@ -165,29 +89,9 @@
     {
       "source": "/assets/Arabian_Horned_Viper_Resting_on_Desert_Sand_Surface-DyKunnkr.webp",
       "local": "/pests/venomous/Arabian_Horned_Viper_Resting_on_Desert_Sand_Surface-DyKunnkr.webp"
-    },
-    {
-      "source": "/Pests/Venomous/Close-Up_View_of_a_Snake_Resting_on_Natural_Ground.webp",
-      "local": "/pests/venomous/Close-Up_View_of_a_Snake_Resting_on_Natural_Ground.webp"
-    },
-    {
-      "source": "/heroes/routes/venomous.webp",
-      "local": "/pests/venomous/venomous.webp"
-    },
-    {
-      "source": "/heroes/routes/snake.webp",
-      "local": "/pests/venomous/snake.webp"
     }
   ],
   "birds": [
-    {
-      "source": "/assets/House_Sparrows_Nesting_Near_a_Building_Window-UwHkBtNF.webp",
-      "local": "/pests/birds/House_Sparrows_Nesting_Near_a_Building_Window-UwHkBtNF.webp"
-    },
-    {
-      "source": "/assets/Bird_Nests_on_Rooftop_Can_Lead_to_Wasp_Nest_Issues-x6Ety_Rl.webp",
-      "local": "/pests/birds/Bird_Nests_on_Rooftop_Can_Lead_to_Wasp_Nest_Issues-x6Ety_Rl.webp"
-    },
     {
       "source": "/assets/Close-Up_of_a_Common_Myna_Bird_on_Park_Bench-DlnJQH0G.webp",
       "local": "/pests/birds/Close-Up_of_a_Common_Myna_Bird_on_Park_Bench-DlnJQH0G.webp"
@@ -199,25 +103,9 @@
     {
       "source": "/assets/Pigeon_Standing_on_Ledge_in_an_Urban_Outdoor_Area-DCjSuWtl.webp",
       "local": "/pests/birds/Pigeon_Standing_on_Ledge_in_an_Urban_Outdoor_Area-DCjSuWtl.webp"
-    },
-    {
-      "source": "/Pests/Bird/Group_of_Pigeons_Perched_on_a_Rooftop_Surface.webp",
-      "local": "/pests/birds/Group_of_Pigeons_Perched_on_a_Rooftop_Surface.webp"
-    },
-    {
-      "source": "/heroes/routes/bird.webp",
-      "local": "/pests/birds/bird.webp"
     }
   ],
   "lizards": [
-    {
-      "source": "/assets/Big_House_Lizard_Resting_on_Indoor_Wooden_Surface-C2jI8N4P.webp",
-      "local": "/pests/lizards/Big_House_Lizard_Resting_on_Indoor_Wooden_Surface-C2jI8N4P.webp"
-    },
-    {
-      "source": "/assets/Lizard_Near_Kitchen_Sink_Drain_on_Stainless_Surface-DnbyoxQc.webp",
-      "local": "/pests/lizards/Lizard_Near_Kitchen_Sink_Drain_on_Stainless_Surface-DnbyoxQc.webp"
-    },
     {
       "source": "/assets/Mediterranean_Gecko_Resting_on_Indoor_Wall_Surface-CzmUYJQ3.webp",
       "local": "/pests/lizards/Mediterranean_Gecko_Resting_on_Indoor_Wall_Surface-CzmUYJQ3.webp"
@@ -229,21 +117,9 @@
     {
       "source": "/Pests/Lizard/House_Gecko_on_Wall_Surface_with_Distinct_Orange_Spots.webp",
       "local": "/pests/lizards/House_Gecko_on_Wall_Surface_with_Distinct_Orange_Spots.webp"
-    },
-    {
-      "source": "/heroes/routes/lizard.webp",
-      "local": "/pests/lizards/lizard.webp"
     }
   ],
   "ticks": [
-    {
-      "source": "/assets/Professional_Tick_Exterminator_at_Work_in_Dubai-Dk0BcM6p.webp",
-      "local": "/pests/ticks/Professional_Tick_Exterminator_at_Work_in_Dubai-Dk0BcM6p.webp"
-    },
-    {
-      "source": "/assets/Tick_Bite_Reaction_on_Human_Skin_in_Dubai-D77uurYv.webp",
-      "local": "/pests/ticks/Tick_Bite_Reaction_on_Human_Skin_in_Dubai-D77uurYv.webp"
-    },
     {
       "source": "/assets/Lone_Star_Tick_Crawling_on_Yellow_Surface-VEZTrnUF.webp",
       "local": "/pests/ticks/Lone_Star_Tick_Crawling_on_Yellow_Surface-VEZTrnUF.webp"
@@ -259,10 +135,6 @@
   ],
   "earwig": [
     {
-      "source": "/assets/Close-Up_of_an_Earwig_Insect_on_a_Garden_Leaf-DmnpEffM.webp",
-      "local": "/pests/earwig/Close-Up_of_an_Earwig_Insect_on_a_Garden_Leaf-DmnpEffM.webp"
-    },
-    {
       "source": "/assets/Earwig_Hiding_Between_Garden_Leaves_Close-Up_View-Bb_ShWAo.webp",
       "local": "/pests/earwig/Earwig_Hiding_Between_Garden_Leaves_Close-Up_View-Bb_ShWAo.webp"
     },
@@ -273,25 +145,9 @@
     {
       "source": "/assets/Perrisia_Earwig_Resting_on_Leaf_Surface_Close-Up-i4_xTwSI.webp",
       "local": "/pests/earwig/Perrisia_Earwig_Resting_on_Leaf_Surface_Close-Up-i4_xTwSI.webp"
-    },
-    {
-      "source": "/Pests/Earwig/Close-Up_Macro_View_of_an_Earwig_Insect_on_a_Stem.webp",
-      "local": "/pests/earwig/Close-Up_Macro_View_of_an_Earwig_Insect_on_a_Stem.webp"
-    },
-    {
-      "source": "/heroes/routes/earwig.webp",
-      "local": "/pests/earwig/earwig.webp"
     }
   ],
   "wasps": [
-    {
-      "source": "/assets/Removing_a_Wasp_Nest_from_House_Exterior_Safely-ClYL_zBL.webp",
-      "local": "/pests/wasps/Removing_a_Wasp_Nest_from_House_Exterior_Safely-ClYL_zBL.webp"
-    },
-    {
-      "source": "/assets/Swollen_Eye_Reaction_After_a_Wasp_Sting_Incident-r_4ce_zh.webp",
-      "local": "/pests/wasps/Swollen_Eye_Reaction_After_a_Wasp_Sting_Incident-r_4ce_zh.webp"
-    },
     {
       "source": "/assets/Paper_Wasp_Nest_Built_Under_Roof_Eaves_Area-D1Xniwpp.webp",
       "local": "/pests/wasps/Paper_Wasp_Nest_Built_Under_Roof_Eaves_Area-D1Xniwpp.webp"
@@ -307,14 +163,6 @@
     {
       "source": "/assets/Arabian_Paper_Wasp_Displaying_Bright_Yellow_Body-Dm8oR56E.webp",
       "local": "/pests/wasps/Arabian_Paper_Wasp_Displaying_Bright_Yellow_Body-Dm8oR56E.webp"
-    },
-    {
-      "source": "/Pests/Wasp/Close-Up_View_of_Paper_Wasp_on_Leaf_Background.webp",
-      "local": "/pests/wasps/Close-Up_View_of_Paper_Wasp_on_Leaf_Background.webp"
-    },
-    {
-      "source": "/heroes/routes/wasp.webp",
-      "local": "/pests/wasps/wasp.webp"
     }
   ],
   "fumigation": [
