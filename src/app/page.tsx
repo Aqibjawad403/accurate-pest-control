@@ -22,7 +22,7 @@ export default function Home() {
           className="relative h-[min(720px,78vh)] min-h-[620px] w-full overflow-visible rounded-[28px] bg-[#005F13] opacity-100 max-sm:h-auto max-sm:min-h-[560px] max-sm:pb-8 sm:h-[800px] sm:rounded-[40px]"
           data-gsap-hero="shell"
         >
-          <HomeHeroVideo overlayOpacity={68} />
+          <HomeHeroVideo />
           <div className="absolute right-16 bottom-12 left-16 z-10 flex flex-col gap-4 max-sm:right-5 max-sm:bottom-6 max-sm:left-5">
             <div
               className="flex min-h-[38px] w-[370px] items-center justify-center gap-2.5 rounded-[30px] border-[0.5px] border-white bg-[#FFFFFF40] px-[18px] py-[9px] opacity-100 max-sm:w-fit max-sm:max-w-full"

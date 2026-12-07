@@ -11,18 +11,11 @@ const DESKTOP_MQ = "(min-width: 640px)";
 const ALT_TEXT =
   "Accurate Pest Control Services LLC providing Best pest control in Dubai, showing a pest control technician in a white protective suit, mask and blue gloves fogging and spraying indoors in Dubai.";
 
-type HomeHeroVideoProps = {
-  /** 0–100, higher = stronger green brand wash over the video */
-  overlayOpacity?: number;
-};
-
 /**
  * Full-bleed home hero video: desktop/mobile sources with shared MP4 fallback.
  * Clips itself so the parent shell can stay overflow-visible for mobile nav.
  */
-export default function HomeHeroVideo({
-  overlayOpacity = 68,
-}: HomeHeroVideoProps) {
+export default function HomeHeroVideo() {
   const [preferredSrc, setPreferredSrc] = useState(MOBILE_SRC);
   const [src, setSrc] = useState(MOBILE_SRC);
 
@@ -67,8 +60,7 @@ export default function HomeHeroVideo({
         />
       </video>
       <div
-        className="absolute inset-0"
-        style={{ backgroundColor: `rgba(0, 95, 19, ${overlayOpacity / 100})` }}
+        className="absolute inset-0 bg-[#000000A6]"
         aria-hidden
       />
       <span className="sr-only">{ALT_TEXT}</span>

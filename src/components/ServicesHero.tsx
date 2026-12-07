@@ -36,14 +36,23 @@ export default function ServicesHero() {
   const serviceTitle = service?.title ?? null;
   const bannerTitle = typeTitle ?? pestTitle ?? serviceTitle ?? "Services";
   const bannerImage =
+    activeType?.heroImage ||
     activeType?.image ||
+    pest?.heroImage ||
     pest?.image ||
+    service?.heroImage ||
     service?.image ||
     bannerImages.services;
   const bannerAlt =
-    (activeType?.image ? activeType.alt || typeTitle : null) ||
-    (pest?.image && !activeType?.image ? pest.alt : null) ||
-    (service?.image && !pest?.image ? service.alt : null) ||
+    (activeType?.heroImage || activeType?.image
+      ? activeType.heroAlt || activeType.alt || typeTitle
+      : null) ||
+    ((pest?.heroImage || pest?.image) && !activeType
+      ? pest.heroAlt || pest.alt
+      : null) ||
+    ((service?.heroImage || service?.image) && !pest
+      ? service.heroAlt || service.alt
+      : null) ||
     bannerTitle;
 
   const pestShort = pest ? getPestShortName(pest.title) : null;

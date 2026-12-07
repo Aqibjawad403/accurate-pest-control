@@ -1,9 +1,8 @@
-import { readdirSync } from "node:fs";
-import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
 import BannerMedia, { bannerImages } from "@/components/BannerMedia";
 import HomeAnimations from "@/components/HomeAnimations";
+import { clientLogos } from "@/data/client-logos";
 import styles from "./ClientsDirectory.module.css";
 
 export const metadata = {
@@ -11,23 +10,6 @@ export const metadata = {
   description:
     "Explore the organizations that trust Accurate Pest Control Services across the UAE.",
 };
-
-const logoDirectory = path.join(process.cwd(), "public", "client logos");
-const clientLogos = readdirSync(logoDirectory)
-  .filter(
-    (file) =>
-      file.toLowerCase().endsWith(".svg") &&
-      !/^line(?:[ -]\d+)?\.svg$/i.test(file),
-  )
-  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-
-function getLogoAlt(file: string, index: number) {
-  const name = path.parse(file).name;
-  const hasBrandName =
-    !/^(?:asset|group|rectangle|vector|image|layer)(?:\s|[-_]|$)/i.test(name);
-
-  return hasBrandName ? name : `Client logo ${index + 1}`;
-}
 
 export default function ClientsPage() {
   return (
@@ -87,15 +69,15 @@ export default function ClientsPage() {
         </div>
 
         <div className={styles.logoGrid} aria-label="Client logos">
-          {clientLogos.map((file, index) => (
+          {clientLogos.map((logo) => (
             <div
               className={`${styles.logoCell} image-zoom`}
-              key={file}
+              key={logo.image}
               data-gsap-card
             >
               <Image
-                src={`/client%20logos/${encodeURIComponent(file)}`}
-                alt={getLogoAlt(file, index)}
+                src={`/clients/${logo.image}.webp`}
+                alt={logo.alt}
                 fill
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
                 className={styles.logo}

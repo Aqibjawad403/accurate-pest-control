@@ -34,6 +34,10 @@ export type PestType = {
   image?: string;
   /** Accessible alt text for `image` */
   alt?: string;
+  /** Hero/banner image (falls back to `image`) */
+  heroImage?: string;
+  /** Accessible alt text for `heroImage` */
+  heroAlt?: string;
   /** Detail page headline */
   headline?: string;
   /** Detail page body paragraphs */
@@ -47,6 +51,10 @@ export type ServiceDetail = {
   image?: string;
   /** Accessible alt text for `image` */
   alt?: string;
+  /** Hero/banner image (falls back to `image`) */
+  heroImage?: string;
+  /** Accessible alt text for `heroImage` */
+  heroAlt?: string;
   /** Service detail content image (below banner; falls back to `image`) */
   detailImage?: string;
   /** Accessible alt text for `detailImage` */
@@ -327,6 +335,9 @@ export const pestTreatments: ServiceDetail[] = [
     title: "ANTS (Treatment)",
     image: "/pests/ants/ant.webp",
     alt: "Ant control in Dubai, close-up of an ant on a textured surface",
+    heroImage: "/pests/ants/ants-treatment-dubai-hero.webp",
+    heroAlt:
+      "A red ant colony with white larvae on wood in Dubai, shown by Accurate Pest Control Services LLC",
     paragraphs: [
       "Ant pest control successfully destroys hidden nests, gets rid of active colonies, and makes sure ants don't come back to infest your house or place of business.",
     ],
@@ -364,9 +375,11 @@ export const pestTreatments: ServiceDetail[] = [
     types: [
       {
         name: "ARGENTINE ANTS",
-        image:
-          "/pests/ants/Argentine_Ants_Gathering_on_a_Surface_Near_Food_Remains-1C07zQUI.webp",
-        alt: "Argentine Ants pest control in Dubai",
+        image: "/pests/ants/argentine-ants-control-dubai-card.webp",
+        alt: "Argentine ants swarm over food inside a Dubai home, shown by Accurate Pest Control Services LLC",
+        heroImage: "/pests/ants/argentine-ants-control-dubai-hero.webp",
+        heroAlt:
+          "Argentine ants swarm over food inside a Dubai home, shown by Accurate Pest Control Services LLC",
         headline: "About Argentine Ants",
         paragraphs: [
           "The tiny, light to dark brown Argentine ants (Linepithema humile) are famous for establishing large colonies and breaking into houses and other structures. Originating in South America, these ants have spread all over the world and are especially tenacious in hot climates like Dubai. They frequently enter through foundations, pipes, and cracks and are attracted to moist, sugary meals. Their sheer numbers and ability to relocate quickly make professional control necessary.",
@@ -426,9 +439,11 @@ export const pestTreatments: ServiceDetail[] = [
       },
       {
         name: "PAVEMENT ANTS",
-        image:
-          "/pests/ants/Pavement_Ant_Close-Up_Crawling_on_Rocky_Outdoor_Surface-xbOSSqrz.webp",
-        alt: "Pavement Ants pest control in Dubai",
+        image: "/pests/ants/pavement-ants-control-dubai-card.webp",
+        alt: "Two pavement ants meet on rough stone in Dubai, photographed for Accurate Pest Control Services LLC",
+        heroImage: "/pests/ants/pavement-ants-control-dubai-hero.webp",
+        heroAlt:
+          "Two pavement ants meet on rough stone in Dubai, photographed for Accurate Pest Control Services LLC",
         headline: "About Pavement Ants",
         paragraphs: [
           "Small, dark brown to black ants called pavement ants (Tetramorium caespitum) frequently make their nests beneath roadways, sidewalks, and building foundations. These ants often make their way indoors through cracks and crevices, especially in search of food. While they’re not aggressive, their persistence and colony size can cause ongoing issues for both homes and businesses in Dubai.",
@@ -487,9 +502,11 @@ export const pestTreatments: ServiceDetail[] = [
       },
       {
         name: "PHARAOH ANTS",
-        image:
-          "/pests/ants/Pharaoh_Ants_Moving_in_Group_Formation_on_Indoor_Surface-BF7hHqrC.webp",
-        alt: "Pharaoh Ants pest control in Dubai",
+        image: "/pests/ants/pharaoh-ants-control-dubai-card.webp",
+        alt: "Tiny yellow pharaoh ants on a floor in Dubai, photographed for Accurate Pest Control Services LLC",
+        heroImage: "/pests/ants/pharaoh-ants-control-dubai-hero.webp",
+        heroAlt:
+          "Tiny yellow pharaoh ants on a floor in Dubai, photographed for Accurate Pest Control Services LLC",
         headline: "About Pharaoh Ants",
         paragraphs: [
           "The tiny, light yellow to reddish ants with darker abdomens are known as pharaoh ants (Monomorium pharaonis). Despite their small size, they are among the most troublesome indoor pests, particularly in hospitals, restaurants, and residential buildings. Known for forming multiple colonies and splitting when disturbed, they require advanced control strategies beyond standard ant treatments.",
@@ -544,9 +561,11 @@ export const pestTreatments: ServiceDetail[] = [
       },
       {
         name: "CARPENTER ANTS",
-        image:
-          "/pests/ants/Carpenter_Ant_Close-Up_on_Indoor_Surface_Floor-CAOi_tXH.webp",
-        alt: "Carpenter Ants pest control in Dubai",
+        image: "/pests/ants/carpenter-ants-control-dubai-card.webp",
+        alt: "A carpenter ant walks on a light wall in a Dubai home, shown by Accurate Pest Control Services LLC",
+        heroImage: "/pests/ants/carpenter-ants-control-dubai-hero.webp",
+        heroAlt:
+          "A carpenter ant walks on a light wall in a Dubai home, shown by Accurate Pest Control Services LLC",
         headline: "About Carpenter Ants",
         paragraphs: [
           "Carpenter ants are large ants that are known to bore tunnels into wood in order to build nests. While they don't consume wood like termites, their excavation can cause serious structural damage over time. Often black or dark brown, these ants are commonly found in wooden structures, wall voids, and damp areas. Quick identification and treatment are essential to avoid costly repairs.",
