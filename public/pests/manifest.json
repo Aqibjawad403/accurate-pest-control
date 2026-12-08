@@ -1,20 +1,20 @@
 {
   "cockroaches": [
     {
-      "source": "/assets/A_Close-Up_Image_of_a_German_Cockroach_on_Leaf-CbbxhcCv.webp",
-      "local": "/pests/cockroaches/A_Close-Up_Image_of_a_German_Cockroach_on_Leaf-CbbxhcCv.webp"
+      "source": "german-cockroach-control-dubai-card.webp",
+      "local": "/pests/cockroaches/german-cockroach-control-dubai-card.webp"
     },
     {
-      "source": "/assets/Brown-Banded_Cockroach_Close-Up_on_Indoor_Surface-BHA5Tuhf.webp",
-      "local": "/pests/cockroaches/Brown-Banded_Cockroach_Close-Up_on_Indoor_Surface-BHA5Tuhf.webp"
+      "source": "brown-banded-cockroach-dubai-card.webp",
+      "local": "/pests/cockroaches/brown-banded-cockroach-dubai-card.webp"
     },
     {
-      "source": "/assets/Smokybrown_Cockroach_Resting_on_a_Green_Leaf_Surface-l98kKixZ.webp",
-      "local": "/pests/cockroaches/Smokybrown_Cockroach_Resting_on_a_Green_Leaf_Surface-l98kKixZ.webp"
+      "source": "smoky-brown-cockroach-control-dubai-card.webp",
+      "local": "/pests/cockroaches/smoky-brown-cockroach-control-dubai-card.webp"
     },
     {
-      "source": "/assets/Oriental_Cockroach_Crawling_on_Damp_Surface-3y66mqtN.webp",
-      "local": "/pests/cockroaches/Oriental_Cockroach_Crawling_on_Damp_Surface-3y66mqtN.webp"
+      "source": "oriental-cockroach-control-dubai-card.webp",
+      "local": "/pests/cockroaches/oriental-cockroach-control-dubai-card.webp"
     }
   ],
   "flies": [

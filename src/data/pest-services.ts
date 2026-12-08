@@ -625,6 +625,9 @@ export const pestTreatments: ServiceDetail[] = [
     image: "/pests/cockroach-control-dubai-sofa-inspection.webp",
     alt:
       "Cockroach control in Dubai, inspection of a grey sofa with torch light",
+    heroImage: "/pests/cockroaches/cockroach-control-dubai-hero.webp",
+    heroAlt:
+      "American cockroaches gathered in Dubai, photographed for Accurate Pest Control Services LLC",
     paragraphs: [
       "Cockroach killer services properly target concealed locations, remove infestations quickly, and stop cockroach growth in the future.",
     ],
@@ -663,8 +666,12 @@ export const pestTreatments: ServiceDetail[] = [
       {
         name: "GERMAN COCKROACH",
         image:
-          "/pests/cockroaches/A_Close-Up_Image_of_a_German_Cockroach_on_Leaf-CbbxhcCv.webp",
-        alt: "German Cockroach pest control in Dubai",
+          "/pests/cockroaches/german-cockroach-control-dubai-card.webp",
+        alt: "A German cockroach on a green leaf in Dubai, photographed for Accurate Pest Control Services LLC",
+        heroImage:
+          "/pests/cockroaches/german-cockroach-control-dubai-hero.webp",
+        heroAlt:
+          "A German cockroach on a green leaf in Dubai, photographed for Accurate Pest Control Services LLC",
         headline: "About German Cockroach",
         paragraphs: [
           "Among the most common and persistent indoor pests, German cockroaches thrive in warm, humid spaces like bathrooms and kitchens. Their small size and high potential for infestation make them a major problem in homes and businesses. Because they breed quickly and hide in hard-to-reach areas, prompt German cockroach pest control is essential for hygiene and safety.",
@@ -720,8 +727,12 @@ export const pestTreatments: ServiceDetail[] = [
       {
         name: "BROWN-BANDED COCKROACH",
         image:
-          "/pests/cockroaches/Brown-Banded_Cockroach_Close-Up_on_Indoor_Surface-BHA5Tuhf.webp",
-        alt: "Brown-Banded Cockroach pest control in Dubai",
+          "/pests/cockroaches/brown-banded-cockroach-dubai-card.webp",
+        alt: "A brown-banded cockroach on a wall in Dubai, photographed for Accurate Pest Control Services LLC",
+        heroImage:
+          "/pests/cockroaches/brown-banded-cockroach-dubai-hero.webp",
+        heroAlt:
+          "A brown-banded cockroach on a wall in Dubai, photographed for Accurate Pest Control Services LLC",
         headline: "About Brown-Banded Cockroach",
         paragraphs: [
           "One of the most elusive cockroach species, the brown-banded cockroach prefers warm, dry environments. Unlike other cockroach species, it tends to stay above ground, often hiding behind picture frames, inside cabinets, and within electronics. Though smaller in size, its secretive behavior and fast reproduction make it a stubborn pest in homes and offices across the UAE.",
@@ -778,8 +789,12 @@ export const pestTreatments: ServiceDetail[] = [
       {
         name: "SMOKY BROWN COCKROACH",
         image:
-          "/pests/cockroaches/Smokybrown_Cockroach_Resting_on_a_Green_Leaf_Surface-l98kKixZ.webp",
-        alt: "Smoky Brown Cockroach pest control in Dubai",
+          "/pests/cockroaches/smoky-brown-cockroach-control-dubai-card.webp",
+        alt: "A smoky brown cockroach sits on a green leaf in Dubai, shown by Accurate Pest Control Services LLC",
+        heroImage:
+          "/pests/cockroaches/smoky-brown-cockroach-control-dubai-hero.webp",
+        heroAlt:
+          "A smoky brown cockroach sits on a green leaf in Dubai, shown by Accurate Pest Control Services LLC",
         headline: "About Smoky Brown Cockroach",
         paragraphs: [
           "Among the many types of cockroaches found in UAE homes and gardens, the smoky brown cockroach stands out for its large size, glossy dark brown body, and strong flying ability. These pests are mostly active at night and are often seen flying toward lights in humid outdoor environments.",
@@ -836,8 +851,12 @@ export const pestTreatments: ServiceDetail[] = [
       {
         name: "ORIENTAL COCKROACH",
         image:
-          "/pests/cockroaches/Oriental_Cockroach_Crawling_on_Damp_Surface-3y66mqtN.webp",
-        alt: "Oriental Cockroach pest control in Dubai",
+          "/pests/cockroaches/oriental-cockroach-control-dubai-card.webp",
+        alt: "An Oriental cockroach on mossy stone in Dubai, photographed for Accurate Pest Control Services LLC",
+        heroImage:
+          "/pests/cockroaches/oriental-cockroach-control-dubai-hero.webp",
+        heroAlt:
+          "An Oriental cockroach on mossy stone in Dubai, photographed for Accurate Pest Control Services LLC",
         headline: "About Oriental Cockroach",
         paragraphs: [
           "The Oriental cockroach is one of the more secretive and resilient cockroach species found in the UAE. Classified as the “water bug,” it is frequently found in basements, waterways, and beneath sinks, and thrives in moist, dark environments.",
