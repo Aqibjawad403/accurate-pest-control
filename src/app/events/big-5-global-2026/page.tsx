@@ -2,12 +2,22 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import BannerMedia, { bannerImages } from "@/components/BannerMedia";
 import HomeAnimations from "@/components/HomeAnimations";
+import {
+  big5EventSeo,
+  eventDetailBreadcrumbSchema,
+  eventSchema,
+  getEvent,
+} from "@/data/events";
 import styles from "./Big5EventPage.module.css";
 
+const event = getEvent("big-5-global-2026")!;
+
 export const metadata: Metadata = {
-  title: "Big 5 Global 2026 | Accurate Pest Control Events",
-  description:
-    "Meet Accurate Pest Control at Big 5 Global 2026, November 23–26 at Dubai World Trade Centre.",
+  title: big5EventSeo.title,
+  description: big5EventSeo.description,
+  alternates: {
+    canonical: big5EventSeo.canonical,
+  },
 };
 
 const eventDetails = [
@@ -15,19 +25,19 @@ const eventDetails = [
     icon: "/events/calander.svg",
     width: 26,
     height: 21,
-    text: "November 23 - 26, 2026",
+    text: event.displayDate,
   },
   {
     icon: "/events/clock.svg",
     width: 24,
     height: 24,
-    text: "10:00 AM - 6:00 PM",
+    text: event.displayTime,
   },
   {
     icon: "/events/location_on.svg",
     width: 19,
     height: 24,
-    text: "Dubai World Trade Centre, Dubai, UAE.",
+    text: event.location,
   },
 ];
 
@@ -83,8 +93,24 @@ const expectations = [
 ];
 
 export default function Big5EventPage() {
+  const breadcrumbLd = eventDetailBreadcrumbSchema(event);
+  const eventLd = eventSchema(event, big5EventSeo.description);
+
   return (
     <HomeAnimations>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(eventLd),
+        }}
+      />
+
       <section
         className="relative w-full pt-5 has-[#mobile-navigation-menu]:z-[100]"
         data-gsap-section="hero"
@@ -96,15 +122,12 @@ export default function Big5EventPage() {
             priority
           />
           <h1 className={`${styles.bannerTitle} z-10`} data-gsap-split>
-            Pest Control Events in UAE
+            {big5EventSeo.h1}
           </h1>
         </div>
       </section>
 
-      <section
-        className={styles.eventSection}
-        aria-labelledby="big-five-title"
-      >
+      <section className={styles.eventSection}>
         <div className={styles.eventRow}>
           <div className={`${styles.eventImage} image-zoom`}>
             <Image
@@ -118,13 +141,8 @@ export default function Big5EventPage() {
           </div>
 
           <div className={styles.eventCopy}>
-            <h2 className={styles.eventTitle} id="big-five-title">
-              Pest Control Exhibition at Big 5 Global 2026
-            </h2>
-            <p className={styles.eventDescription}>
-              Meet us at Big 5 Global 2026 in Dubai for pest control solutions,
-              services, and expert industry advice.
-            </p>
+            <p className={styles.eventTitle}>{event.title}</p>
+            <p className={styles.eventDescription}>{event.description}</p>
 
             <ul className={styles.eventDetails}>
               {eventDetails.map((detail) => (

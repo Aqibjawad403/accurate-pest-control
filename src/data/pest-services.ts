@@ -907,6 +907,9 @@ export const pestTreatments: ServiceDetail[] = [
     title: "BED BUGS (Treatment)",
     image: "/pests/bedbugs/bedbug.webp",
     alt: "Bed bug control in Dubai, close-up of a bed bug on fabric",
+    heroImage: "/pests/bedbugs/bed-bugs-treatment-dubai-hero.webp",
+    heroAlt:
+      "A bed bug hides in a mattress seam in a Dubai home, shown by Accurate Pest Control Services LLC",
     paragraphs: [
       "Bed bug treatment safely targets infected bedding, furniture and room corners to get rid of eggs, tiny insects and adults.",
     ],
@@ -944,9 +947,11 @@ export const pestTreatments: ServiceDetail[] = [
     types: [
       {
         name: "CIMEX LECTULARIUS",
-        image:
-          "/pests/bedbugs/Close-Up_of_Cimex_lectularius_Bed_Bug_on_Fabric-B-2htMy2.webp",
-        alt: "Cimex Lectularius pest control in Dubai",
+        image: "/pests/bedbugs/cimex-lectularius-control-dubai-card.webp",
+        alt: "A Cimex lectularius bed bug up close in Dubai, photographed for Accurate Pest Control Services LLC",
+        heroImage: "/pests/bedbugs/cimex-lectularius-control-dubai-hero.webp",
+        heroAlt:
+          "A Cimex lectularius bed bug up close in Dubai, photographed for Accurate Pest Control Services LLC",
         headline: "About Cimex lectularius (Common Bed Bug)",
         paragraphs: [
           "Cimex lectularius is the scientific name for the common bed bug found in homes, hotels, and apartments worldwide. These small, reddish-brown insects feed on human blood and are most active at night. They have flat, oval bodies and may go months without feeding. While they do not spread disease, they can cause discomfort, allergic reactions, and psychological stress, making timely bed bug control important.",
@@ -1003,9 +1008,11 @@ export const pestTreatments: ServiceDetail[] = [
       },
       {
         name: "CIMEX HEMIPTERUS",
-        image:
-          "/pests/bedbugs/Close-Up_View_of_Cimex_hemipterus_on_Fabric_Surface-BnuKtd88.webp",
-        alt: "Cimex Hemipterus pest control in Dubai",
+        image: "/pests/bedbugs/cimex-hemipterus-control-dubai-card.webp",
+        alt: "Two Cimex hemipterus bed bugs on cardboard in Dubai, shown by Accurate Pest Control Services LLC",
+        heroImage: "/pests/bedbugs/cimex-hemipterus-control-dubai-hero.webp",
+        heroAlt:
+          "Two Cimex hemipterus bed bugs on cardboard in Dubai, shown by Accurate Pest Control Services LLC",
         headline: "About Cimex hemipterus (Tropical Bed Bug)",
         paragraphs: [
           "Cimex hemipterus is the tropical relative of the common bed bug and is commonly found in humid regions like the UAE. These reddish-brown insects are slightly longer than their temperate counterparts and are known for persistent feeding behavior. Active primarily at night, they hide in mattresses, furniture, and small cracks, feeding on human blood and causing itchy welts, disturbed sleep, and anxiety.",
@@ -1064,9 +1071,11 @@ export const pestTreatments: ServiceDetail[] = [
       },
       {
         name: "BAT BUGS",
-        image:
-          "/pests/bedbugs/Close-Up_of_Bat_Bug_Cimex_adjunctus_on_Wood_Surface-D4vq902l.webp",
-        alt: "Bat Bugs pest control in Dubai",
+        image: "/pests/bedbugs/bat-bugs-control-dubai-card.webp",
+        alt: "A bat bug rests on dry wood in Dubai, photographed for Accurate Pest Control Services LLC",
+        heroImage: "/pests/bedbugs/bat-bugs-control-dubai-hero.webp",
+        heroAlt:
+          "A bat bug on a beige surface in Dubai, photographed for Accurate Pest Control Services LLC",
         headline: "About Bat Bugs (Cimex adjunctus)",
         paragraphs: [
           "Bat bugs look almost identical to young bed bugs, which often leads to misidentification. Though similar to Cimex lectularius, they primarily feed on bats and are usually found in attics, wall voids, or near chimneys where bats nest. When bats leave or die, bat bugs may migrate indoors and bite humans. They don’t spread disease, but can cause itching, irritation, and allergic reactions, requiring prompt action.",
@@ -1128,6 +1137,9 @@ export const pestTreatments: ServiceDetail[] = [
     title: "RODENTS (Treatment)",
     image: "/pests/rodents/rodents.webp",
     alt: "Rodent control in Dubai, close-up of a rat on the ground",
+    heroImage: "/pests/rodents/rodent-control-dubai-hero.webp",
+    heroAlt:
+      "Two rats eating scraps on a Dubai floor, photographed for Accurate Pest Control Services LLC",
     paragraphs: [
       "Rodent control Dubai is for the purpose of keeping rats from returning to properties. Our experts remove breeding places and block all points of entry.",
     ],
@@ -1165,8 +1177,11 @@ export const pestTreatments: ServiceDetail[] = [
     types: [
       {
         name: "HOUSE MOUSE",
-        image: "/pests/rodents/Small_House_Mouse_on_Outdoor_Ground-B6KRN0JU.webp",
-        alt: "House Mouse pest control in Dubai",
+        image: "/pests/rodents/house-mouse-control-dubai-card.webp",
+        alt: "A house mouse on the ground outdoors in Dubai, photographed for Accurate Pest Control Services LLC",
+        heroImage: "/pests/rodents/house-mouse-control-dubai-hero.webp",
+        heroAlt:
+          "A house mouse on the ground outdoors in Dubai, photographed for Accurate Pest Control Services LLC",
         headline: "About House Mouse (Mus musculus)",
         paragraphs: [
           "The house mouse is a tiny but highly destructive rodent, commonly found in urban environments, including homes, restaurants, and warehouses. Known for its adaptability and rapid reproduction, the house mouse poses serious health and hygiene risks if not properly managed. Quick pest control is essential to prevent infestation and structural damage.",
@@ -1216,8 +1231,11 @@ export const pestTreatments: ServiceDetail[] = [
       },
       {
         name: "ROOF RAT",
-        image: "/pests/rodents/Roof_Rat_on_a_Building_Surface-DTjRpoCK.webp",
-        alt: "Roof Rat pest control in Dubai",
+        image: "/pests/rodents/roof-rat-control-dubai-card.webp",
+        alt: "A roof rat sits on green mesh in Dubai, photographed for Accurate Pest Control Services LLC",
+        heroImage: "/pests/rodents/roof-rat-control-dubai-hero.webp",
+        heroAlt:
+          "A roof rat sits on green mesh in Dubai, photographed for Accurate Pest Control Services LLC",
         headline: "About Roof Rat (Rattus rattus)",
         paragraphs: [
           "The roof rat, also known as the black rat or ship rat, is a sleek and agile rodent commonly found in urban areas. Unlike the Norway rat, the roof rat prefers elevated spaces and nests in roofs, attics, trees, and false ceilings. Its presence poses serious health and safety risks, and prompt rat control is essential to prevent damage and contamination.",
@@ -1273,8 +1291,11 @@ export const pestTreatments: ServiceDetail[] = [
       },
       {
         name: "BANDICOOT RAT",
-        image: "/pests/rodents/Bandicoot_Rat_on_Ground-D6xNxCsr.webp",
-        alt: "Bandicoot Rat pest control in Dubai",
+        image: "/pests/rodents/bandicoot-rat-control-dubai-card.webp",
+        alt: "A bandicoot rat stands on sandy ground in Dubai, shown by Accurate Pest Control Services LLC",
+        heroImage: "/pests/rodents/bandicoot-rat-control-dubai-hero.webp",
+        heroAlt:
+          "A bandicoot rat stands on sandy ground in Dubai, shown by Accurate Pest Control Services LLC",
         headline: "About Bandicoot Rat (Bandicota bengalensis)",
         paragraphs: [
           "The bandicoot rat is a large, aggressive rodent commonly found in agricultural zones, drains, and city outskirts. Known for its destructive burrowing and bold behavior, this rat species can cause extensive damage to property and crops. Without timely rat control, infestations can grow quickly and become hard to manage.",
@@ -1333,8 +1354,11 @@ export const pestTreatments: ServiceDetail[] = [
       },
       {
         name: "NORWAY RAT",
-        image: "/pests/rodents/Norway_Rat_Sitting_Indoors-gE1YlM1e.webp",
-        alt: "Norway Rat pest control in Dubai",
+        image: "/pests/rodents/norway-rat-control-dubai-card.webp",
+        alt: "A Norway rat looks at the camera in Dubai, photographed for Accurate Pest Control Services LLC",
+        heroImage: "/pests/rodents/norway-rat-control-dubai-hero.webp",
+        heroAlt:
+          "A Norway rat looks at the camera in Dubai, photographed for Accurate Pest Control Services LLC",
         headline: "About Norway Rat (Rattus norvegicus)",
         paragraphs: [
           "The Norway rat, also called the brown rat or sewer rat, is a large, aggressive rodent known for its destructive habits and strong survival instincts. Commonly found in sewers, basements, and ground-level structures, this pest poses a major health and hygiene threat in urban areas. Due to its resilience, the Norway rat requires comprehensive pest solutions to eliminate it effectively.",

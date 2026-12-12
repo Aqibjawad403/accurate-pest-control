@@ -167,10 +167,10 @@ export default function Footer() {
         <div className={styles.columns}>
           <div className={styles.brandColumn}>
             <Image
-              src="/logo1.png"
+              src="/logo.svg"
               alt="Official logo of Accurate Pest Control Services LLC in Dubai showcasing reliable pest control solutions and brand trust."
-              width={238}
-              height={120}
+              width={318}
+              height={160}
               className={styles.logo}
             />
             <p className={styles.description}>

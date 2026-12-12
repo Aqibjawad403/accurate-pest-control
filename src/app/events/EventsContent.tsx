@@ -4,25 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowDot } from "@/components/ArrowButton";
+import { events, eventsListSeo } from "@/data/events";
 import EventDateFilter from "./EventDateFilter";
 import styles from "./EventsPage.module.css";
 
-type Event = {
-  title: string;
-  description: string;
-  startDate: string;
-  endDate: string;
-  location: string;
-};
-
-const event: Event = {
-  title: "Pest Control Exhibition at Big 5 Global 2026",
-  description:
-    "Meet us at Big 5 Global 2026 in Dubai for pest control solutions, services, and expert industry advice.",
-  startDate: "2026-11-23",
-  endDate: "2026-11-26",
-  location: "Dubai World Trade Centre, Dubai, UAE.",
-};
+const event = events[0];
 
 const eventDetails = [
   {
@@ -30,14 +16,14 @@ const eventDetails = [
     iconWidth: 26,
     iconHeight: 21,
     label: "Event date",
-    value: "November 23 – 26, 2026",
+    value: event.displayDate,
   },
   {
     icon: "/events/clock.svg",
     iconWidth: 24,
     iconHeight: 24,
     label: "Event time",
-    value: "10:00 AM – 6:00 PM",
+    value: event.displayTime,
   },
   {
     icon: "/events/location_on.svg",
@@ -123,13 +109,9 @@ export default function EventsContent() {
 
       <div className={styles.intro}>
         <h2 className={styles.sectionTitle} id="upcoming-events">
-          Upcoming Pest Control Events and Exhibitions in UAE
+          {eventsListSeo.h2}
         </h2>
-        <p className={styles.introText}>
-          Stay updated on our upcoming pest management events in UAE: training
-          sessions, industry exhibitions, and awareness campaigns showcasing
-          pest control solutions for safer spaces.
-        </p>
+        <p className={styles.introText}>{eventsListSeo.intro}</p>
       </div>
 
       {matchesSearch && matchesLocation && matchesDate ? (
@@ -169,7 +151,7 @@ export default function EventsContent() {
 
             <Link
               className={`${styles.detailsButton} group`}
-              href="/events/big-5-global-2026"
+              href={event.path}
             >
               <span>View Event Details</span>
               <ArrowDot variant="white" />

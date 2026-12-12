@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -76,7 +75,6 @@ export default function Navbar() {
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
   const [restTop, setRestTop] = useState(102);
-  const [useLightLogo, setUseLightLogo] = useState(false);
   const isMoreActive = moreLinks.some((link) =>
     isNavLinkActive(link.href, activeHref),
   );
@@ -94,7 +92,7 @@ export default function Navbar() {
       const sticky = window.scrollY > 8;
       const top = sticky ? 20 : restingTop();
       nav.style.top = `${top}px`;
-      nav.style.backgroundColor = sticky ? "rgba(255,255,255,0.3)" : "#ffffff";
+      nav.style.backgroundColor = sticky ? "rgba(255,255,255,0.92)" : "#ffffff";
       nav.style.backdropFilter = sticky ? "blur(15px)" : "none";
       nav.style.setProperty(
         "-webkit-backdrop-filter",
@@ -103,22 +101,6 @@ export default function Navbar() {
 
       setIsSticky((current) => (current === sticky ? current : sticky));
       setRestTop((current) => (sticky || current === top ? current : top));
-
-      if (!sticky) {
-        setUseLightLogo((current) => (current ? false : current));
-        return;
-      }
-
-      const darkRegions = document.querySelectorAll<HTMLElement>(
-        "[data-gsap-hero='shell'], [data-gsap-section='hero'] > div, footer",
-      );
-      const overlapsDark = [...darkRegions].some((el) => {
-        const rect = el.getBoundingClientRect();
-        return rect.top < 110 && rect.bottom > 20;
-      });
-      setUseLightLogo((current) =>
-        current === overlapsDark ? current : overlapsDark,
-      );
     };
 
     apply();
@@ -136,26 +118,21 @@ export default function Navbar() {
       aria-label="Main navigation"
       style={{
         top: isSticky ? 20 : restTop,
-        backgroundColor: isSticky ? "rgba(255,255,255,0.3)" : "#ffffff",
+        backgroundColor: isSticky ? "rgba(255,255,255,0.92)" : "#ffffff",
         backdropFilter: isSticky ? "blur(15px)" : "none",
         WebkitBackdropFilter: isSticky ? "blur(15px)" : "none",
       }}
       className="fixed right-16 left-16 z-[200] flex h-[100px] items-center justify-between gap-4 rounded-[50px] border border-black/10 px-[30px] max-xl:right-4 max-xl:left-4 max-xl:h-[76px] max-xl:gap-2 max-xl:px-4 max-[360px]:right-3 max-[360px]:left-3"
     >
-      <Link href="/" className="shrink-0">
-        <Image
-          src="/logo1.png"
-          alt={
-            useLightLogo
-              ? "Certified logo of Accurate Pest Control Services LLC in Dubai, highlighting trusted pest control solutions and brand reliability"
-              : "Official logo of Accurate Pest Control Services LLC in Dubai showcasing reliable pest control solutions and brand trust."
-          }
-          width={139}
-          height={70}
-          className={`h-[70px] w-[139px] object-contain max-sm:h-[52px] max-sm:w-[92px] max-[360px]:h-[44px] max-[360px]:w-[80px] ${
-            useLightLogo ? "brightness-0 invert" : ""
-          }`}
-          priority
+      <Link href="/" className="inline-flex max-w-full min-w-0 shrink-0 items-center">
+        {/* Native img: SVG via next/image can fail to paint in some browsers */}
+        <img
+          src="/logo.svg"
+          alt="Official logo of Accurate Pest Control Services LLC in Dubai showcasing reliable pest control solutions and brand trust."
+          width={318}
+          height={160}
+          className="h-[70px] w-auto max-w-[14rem] object-contain max-sm:h-[52px] max-sm:max-w-[10rem] max-[360px]:h-[44px] max-[360px]:max-w-[8.5rem]"
+          decoding="async"
         />
       </Link>
 

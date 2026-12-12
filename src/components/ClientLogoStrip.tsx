@@ -75,6 +75,7 @@ function LogoTrack({ ariaHidden = false }: { ariaHidden?: boolean }) {
               unoptimized
               loading="eager"
               className={styles.logo}
+              style={{ width: "auto", height: "auto" }}
             />
           </div>
         </li>

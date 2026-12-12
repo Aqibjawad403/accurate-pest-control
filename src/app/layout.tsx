@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MagicCursor from "@/components/MagicCursor";
+import LogoReveal from "@/components/LogoReveal";
 import PdfViewerProvider from "@/components/pdf/PdfViewerProvider";
 import TawkTo from "@/components/TawkTo";
 import "./globals.css";
@@ -16,9 +17,14 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://accuratepestcontrol.ae"),
   title: "Accurate Pest Control Services LLC",
   description:
     "Dubai Municipality approved pest control services across the UAE.",
+  other: {
+    "business-profile-verification":
+      "-lPjIhQXt44gESCNC3ITQAwUhuGJ_KVCccUGBiQxvYA",
+  },
   icons: {
     icon: [
       {
@@ -53,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <GoogleTagManager gtmId="GTM-M5CVQFZP" />
       <body className="flex min-h-full flex-col" style={{ overflowX: "clip" }}>
         <PdfViewerProvider>
+          <LogoReveal />
           <MagicCursor />
           <Header />
           <Navbar />
