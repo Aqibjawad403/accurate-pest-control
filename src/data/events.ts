@@ -91,22 +91,6 @@ export function eventsBreadcrumbSchema() {
   };
 }
 
-export function eventsItemListSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    itemListElement: events.map((event, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "Event",
-        name: event.name,
-        url: event.url,
-      },
-    })),
-  };
-}
-
 export function eventDetailBreadcrumbSchema(event: PestEvent) {
   return {
     "@context": "https://schema.org",

@@ -6,13 +6,17 @@ import type { Metadata } from "next";
 import BannerMedia, { bannerImages } from "@/components/BannerMedia";
 import HomeAnimations from "@/components/HomeAnimations";
 import { getOfficialDocuments } from "@/data/official-documents";
+import { pageMetadata } from "@/lib/seo";
 import styles from "./DocumentsPage.module.css";
 
-export const metadata: Metadata = {
-  title: "Official Licenses & Documents | Accurate Pest Control Services LLC",
+export const metadata: Metadata = pageMetadata({
+  title: "Accurate Pest Control Licenses and Certificates in Dubai",
   description:
-    "View the official licenses, certifications, and documents of Accurate Pest Control Services LLC.",
-};
+    "See our documents: Accurate Pest Control Services LLC has company licenses and product certificates used in treatments, all verified by authorities across UAE.",
+  path: "/documents",
+  image: bannerImages.documents,
+  imageAlt: "Accurate Pest Control licenses and certificates",
+});
 
 const chemicalDocuments = [
   { name: "DIPTRON COCKROACH GEL", validity: "29-10-2025 to 28-10-2030" },

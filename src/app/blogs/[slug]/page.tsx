@@ -18,6 +18,7 @@ import {
   type BlogSection,
   type BlogSubsection,
 } from "@/data/blogs";
+import { pageMetadata } from "@/lib/seo";
 import styles from "./BlogPostPage.module.css";
 
 export function generateStaticParams() {
@@ -38,10 +39,14 @@ export async function generateMetadata({
     return { title: "Blog | Accurate Pest Control Services LLC" };
   }
 
-  return {
+  return pageMetadata({
     title: `${post.title} | Accurate Pest Control Services LLC`,
     description: post.excerpt,
-  };
+    path: `/blogs/${post.slug}`,
+    image: post.featuredImage || post.image || bannerImages.blog,
+    imageAlt: post.alt || post.title,
+    type: "article",
+  });
 }
 
 type BlogPostPageProps = {

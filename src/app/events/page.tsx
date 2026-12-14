@@ -2,25 +2,21 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import BannerMedia, { bannerImages } from "@/components/BannerMedia";
 import HomeAnimations from "@/components/HomeAnimations";
-import {
-  eventsBreadcrumbSchema,
-  eventsItemListSchema,
-  eventsListSeo,
-} from "@/data/events";
+import { eventsBreadcrumbSchema, eventsListSeo } from "@/data/events";
+import { pageMetadata } from "@/lib/seo";
 import EventsContent from "./EventsContent";
 import styles from "./EventsPage.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: eventsListSeo.title,
   description: eventsListSeo.description,
-  alternates: {
-    canonical: eventsListSeo.canonical,
-  },
-};
+  path: "/events",
+  image: bannerImages.events,
+  imageAlt: "Accurate Pest Control events in UAE",
+});
 
 export default function EventsPage() {
   const breadcrumbSchema = eventsBreadcrumbSchema();
-  const itemListSchema = eventsItemListSchema();
 
   return (
     <HomeAnimations>
@@ -28,12 +24,6 @@ export default function EventsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(breadcrumbSchema),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(itemListSchema),
         }}
       />
 

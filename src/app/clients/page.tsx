@@ -1,15 +1,20 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import BannerMedia, { bannerImages } from "@/components/BannerMedia";
 import HomeAnimations from "@/components/HomeAnimations";
 import { clientLogos } from "@/data/client-logos";
+import { pageMetadata } from "@/lib/seo";
 import styles from "./ClientsDirectory.module.css";
 
-export const metadata = {
-  title: "Our Clients | Accurate Pest Control Services LLC",
+export const metadata: Metadata = pageMetadata({
+  title: "Pest Control Clients in Dubai Trusted by Leading Brands",
   description:
-    "Explore the organizations that trust Accurate Pest Control Services across the UAE.",
-};
+    "Brands trust Accurate Pest Control Services LLC for treatment. Our pest control clients in Dubai include hotels, restaurants, offices, warehouses, and more.",
+  path: "/clients",
+  image: bannerImages.clients,
+  imageAlt: "Trusted pest control clients in Dubai",
+});
 
 export default function ClientsPage() {
   return (

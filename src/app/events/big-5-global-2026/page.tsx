@@ -8,17 +8,18 @@ import {
   eventSchema,
   getEvent,
 } from "@/data/events";
+import { pageMetadata } from "@/lib/seo";
 import styles from "./Big5EventPage.module.css";
 
 const event = getEvent("big-5-global-2026")!;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: big5EventSeo.title,
   description: big5EventSeo.description,
-  alternates: {
-    canonical: big5EventSeo.canonical,
-  },
-};
+  path: "/events/big-5-global-2026",
+  image: bannerImages.big5,
+  imageAlt: "Accurate Pest Control at Big 5 Global 2026",
+});
 
 const eventDetails = [
   {

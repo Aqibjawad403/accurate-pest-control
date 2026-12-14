@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import AboutUs from "@/components/AboutUs";
 import AboutOverview from "@/components/AboutOverview";
@@ -6,6 +7,16 @@ import CEOMessage from "@/components/CEOMessage";
 import HomeAnimations from "@/components/HomeAnimations";
 import OfficialLicenses from "@/components/OfficialLicenses";
 import OurTeam from "@/components/OurTeam";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Professional Pest Control Company in Dubai | Meet Our Team",
+  description:
+    "Meet Accurate Pest Control Services LLC, a Dubai professional pest control company with a dedicated expert team serving homes and businesses across UAE.",
+  path: "/About",
+  image: bannerImages.about,
+  imageAlt: "Accurate Pest Control team in Dubai",
+});
 
 export default function AboutPage() {
   return (

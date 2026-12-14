@@ -5,6 +5,7 @@ import BannerMedia, { bannerImages } from "@/components/BannerMedia";
 import ContactPageForm from "@/components/ContactPageForm";
 import HomeAnimations from "@/components/HomeAnimations";
 import { locations } from "@/data/locations";
+import { pageMetadata } from "@/lib/seo";
 import styles from "./ContactPage.module.css";
 
 const inter = Inter({
@@ -12,11 +13,14 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
 });
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us | Accurate Pest Control Services LLC",
   description:
     "Contact Accurate Pest Control Services LLC for professional pest control support across the UAE.",
-};
+  path: "/contact",
+  image: bannerImages.contact,
+  imageAlt: "Contact Accurate Pest Control Services LLC",
+});
 
 const contactMethods = [
   {

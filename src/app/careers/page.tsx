@@ -4,6 +4,7 @@ import Link from "next/link";
 import BannerMedia, { bannerImages } from "@/components/BannerMedia";
 import CareersForm from "@/components/CareersForm";
 import HomeAnimations from "@/components/HomeAnimations";
+import { pageMetadata } from "@/lib/seo";
 import styles from "./CareersPage.module.css";
 
 const inter = Inter({
@@ -11,11 +12,14 @@ const inter = Inter({
   weight: ["400", "500", "700"],
 });
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Careers | Accurate Pest Control Services LLC",
   description:
     "Explore career opportunities and submit your application to Accurate Pest Control Services LLC.",
-};
+  path: "/careers",
+  image: bannerImages.careers,
+  imageAlt: "Careers at Accurate Pest Control Services LLC",
+});
 
 export default function CareersPage() {
   return (

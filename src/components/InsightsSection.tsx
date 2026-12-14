@@ -11,7 +11,7 @@ type Post = {
 
 type InsightCardProps = Post;
 
-const POSTS: Post[] = getBlogListingPosts().slice(0, 3);
+const POSTS: Post[] = getBlogListingPosts().slice(0, 2);
 
 export function InsightCard({ title, href, image }: InsightCardProps) {
   return (

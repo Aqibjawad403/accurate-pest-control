@@ -2,12 +2,16 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import BannerMedia, { bannerImages } from "@/components/BannerMedia";
 import HomeAnimations from "@/components/HomeAnimations";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blogs | Accurate Pest Control Services LLC",
   description:
     "Practical pest control tips and insights for a pest-free home and business.",
-};
+  path: "/blogs",
+  image: bannerImages.blog,
+  imageAlt: "Accurate Pest Control blog",
+});
 
 export default function BlogPage() {
   return (

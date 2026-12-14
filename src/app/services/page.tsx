@@ -1,8 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import BannerMedia, { bannerImages } from "@/components/BannerMedia";
 import ContactSection from "@/components/ContactSection";
 import HomeAnimations from "@/components/HomeAnimations";
 import Services from "@/components/Services";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Pest Control Services in Dubai | Accurate Pest Control",
+  description:
+    "Professional pest control services in Dubai by Accurate Pest Control Services LLC. Residential, commercial, emergency, fumigation, and specialized treatments.",
+  path: "/services",
+  image: bannerImages.services,
+  imageAlt: "Professional pest control services in Dubai",
+});
 
 export default function ServicesPage() {
   return (

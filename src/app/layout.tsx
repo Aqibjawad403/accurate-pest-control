@@ -8,6 +8,11 @@ import MagicCursor from "@/components/MagicCursor";
 import LogoReveal from "@/components/LogoReveal";
 import PdfViewerProvider from "@/components/pdf/PdfViewerProvider";
 import TawkTo from "@/components/TawkTo";
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_ORIGIN,
+} from "@/lib/seo";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -16,11 +21,34 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700", "800"],
 });
 
+const defaultTitle = SITE_NAME;
+const defaultDescription =
+  "Dubai Municipality approved pest control services across the UAE.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://accuratepestcontrol.ae"),
-  title: "Accurate Pest Control Services LLC",
-  description:
-    "Dubai Municipality approved pest control services across the UAE.",
+  metadataBase: new URL(SITE_ORIGIN),
+  title: defaultTitle,
+  description: defaultDescription,
+  openGraph: {
+    title: defaultTitle,
+    description: defaultDescription,
+    url: SITE_ORIGIN,
+    siteName: SITE_NAME,
+    locale: "en_AE",
+    type: "website",
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        alt: SITE_NAME,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [DEFAULT_OG_IMAGE],
+  },
   other: {
     "business-profile-verification":
       "-lPjIhQXt44gESCNC3ITQAwUhuGJ_KVCccUGBiQxvYA",

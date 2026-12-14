@@ -1,8 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import BannerMedia, { bannerImages } from "@/components/BannerMedia";
 import ContactSection from "@/components/ContactSection";
 import HomeAnimations from "@/components/HomeAnimations";
 import Services, { HOME_PEST_CARD_MEDIA } from "@/components/Services";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "General Pest Control Services in Dubai Get Free Inspection",
+  description:
+    "Best pest control services in Dubai by Accurate Pest Control Services LLC. General treatment for all common pests in homes and businesses. Free inspection.",
+  path: "/pests",
+  image: bannerImages.pests,
+  imageAlt: "General pest control services in Dubai",
+});
 
 const PESTS_PAGE_CARD_MEDIA = {
   0: HOME_PEST_CARD_MEDIA[0], // Ants

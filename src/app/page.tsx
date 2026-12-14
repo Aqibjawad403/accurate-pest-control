@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDot } from "@/components/ArrowButton";
 import AboutUs from "@/components/AboutUs";
+import { bannerImages } from "@/components/BannerMedia";
 import Certifications from "@/components/Certifications";
 import ClientLogoStrip from "@/components/ClientLogoStrip";
 import ContactSection from "@/components/ContactSection";
@@ -10,6 +12,17 @@ import OurTeam from "@/components/OurTeam";
 import Services, { HOME_PEST_CARD_MEDIA } from "@/components/Services";
 import Testimonials from "@/components/Testimonials";
 import HomeAnimations from "@/components/HomeAnimations";
+import InsightsSection from "@/components/InsightsSection";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Pest Control in Dubai Get Free Inspection & Quote Today",
+  description:
+    "Best pest control in Dubai with affordable treatment by Accurate Pest Control Services LLC. Trusted expert team, free inspection and quote across the UAE.",
+  path: "/",
+  image: bannerImages.home,
+  imageAlt: "Accurate Pest Control Services LLC in Dubai",
+});
 
 export default function Home() {
   return (
@@ -82,6 +95,7 @@ export default function Home() {
       <div data-gsap-section="team"><OurTeam /></div>
       <div data-gsap-section="testimonials"><Testimonials /></div>
       <div data-gsap-section="logos"><ClientLogoStrip /></div>
+      <div data-gsap-section="insights"><InsightsSection /></div>
       <div data-gsap-section="contact"><ContactSection /></div>
     </HomeAnimations>
   );
